@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Utgifter"/>
+<meta name="theme-color" content="#08080b"/>
+<title>Utgifter</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238b7df8%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235a4ef0%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2245%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%2250%22%20y%3D%22120%22%20width%3D%2218%22%20height%3D%2240%22%20rx%3D%223%22%20fill%3D%22rgba%28255%2C255%2C255%2C.35%29%22/%3E%3Crect%20x%3D%2276%22%20y%3D%2295%22%20width%3D%2218%22%20height%3D%2265%22%20rx%3D%223%22%20fill%3D%22rgba%28255%2C255%2C255%2C.55%29%22/%3E%3Crect%20x%3D%22102%22%20y%3D%2270%22%20width%3D%2218%22%20height%3D%2290%22%20rx%3D%223%22%20fill%3D%22rgba%28255%2C255%2C255%2C.8%29%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2250%22%20width%3D%2218%22%20height%3D%22110%22%20rx%3D%223%22%20fill%3D%22%235de6b8%22/%3E%3Ctext%20x%3D%22100%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Helvetica%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20letter-spacing%3D%22-1%22%3Ekr%3C/text%3E%3C/svg%3E"/>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAABmJLR0QA/wD/AP+gvaeTAAAMd0lEQVR4nO3dz4scxxUH8G/39OxIWlmrlWxHSLaMhBzyA2L5EJLgS1AwKD8gBwccm4DPyT+QQMg1l0AuOQWSS8BBBIIPDiFO7AQRSAgEHEOMsYWMJHv1y5K10Q/vzq+uHKZ7trvrveqqmd3tnqpXIMS8fv26tP3RzlS9ndnoZz/ZBABAKehDZX/MceWSrJ9TE6xJ5q5fk6ylKFPQKjmfAhXkkqkvmKKDDsmAYm4nk0xFgdhwWGQ4JOdT8EaGUoi5wyLDITmfgk8yAMQiwxC0Ss6n4JkMTJ9WqvMRGZbJ+RT8kwEdh8hwSM6n4KUMVHCIDIfkfAq+ykARh8hwSM6n4LEMbC1l6emIDPIiQcjIl7L0dEQGeZFQZACIRYZDcj6FEGQAiEWGbXI+hUBkwGKfQ2QU4wHJQN0+h8goxsOSAeM+h8goxoOTAX6fQ2QU4yHKUMw+h8goxgOVAWqfQ2QU4+HKgLbPITKK8aBloLzPITKK8dBloPCCVGQU4yIDyHGIjGJcZGQjCVBGtBwdPxJFwMZH6fX/VfJFxtZIzIf9kwGF5MnuSy91EuDyK5u/Pq+KUxAZxWnYt+wLQS2+QDLoITKoaVi27AtBLb5wMqibLTKIaSQiA1BqKTr6eNSLoMa4eVM9/KmoE2Hwcbr2MeK90aMHcfuaGuYnByID09cctaf5LCOOvvDinu+cjmKoC7/vn1vqvvj9ZH+Em69tnrudvPBccujG8Bc/H340pirAWxmwfGuCnzKAyZfu2LO9b5+OYuDaXwe/+3s6yo8lx7svPJ880ts6OSgZqHznCEwGFPDQU0vfPRv3gPU3+y+/Ot5Q6OTJhz7TWX939Kf/pOt30nsMAo9loIgjIBn54+6x7vNfT1ZjbF4cvvzb8XpaSh5/OPzNL4c3RlQF+C9Dmfc5/JYB4NiXsn9+DDXUENy9OL4VsAwY3prgr4zSF0MpKGDpZPfZp6NK7rAPFbAMcPscgchI18ev/Gp4bQRE0We/2T3RA3GGFgpEBsi3JgQiA8AHfxu8+d/RG/9WKRAfTs5+Ne7QV9gKhSMD9FJWK+eljCyk1Lt/Hl7uAxGOnuk+vUp/KSdFgpIB4qfPtQxfZUwPqlujN/6pUiDa2znzjc7e6muPLC80GaguZbUML2Woe+mlC+gA19ezyKXXB/86khzpQK10TsbplQvjvRHu3NoqGqAMBUQ//dEGYLzZfskwJlvf7ABkANOlrJYhMiahYGVATZayWobImIRCloHsBanIgDaClwF9n0NkTEIiAzZLWS4uMthkL2Sg+kZq69NEBpvsiwyUurLWp4kMNrlwS1Ss7n3t0uZTN9N9QyoxH2mUXF8+8IdTydX9hSJkZSpIT24bZCjDUpaLiww2uXxLHnx57ZOvrNXIABCr0dH76997O907youQlakgPbntkQFuKcudJjLYZO2WDJ68Q2XRI903HJ5cR5tkgFzKcqeJDDaZuiXp0phKZEe6Z9QqGXBu2ZcPi4wszPb1HAZTmcnceRlwa9mXD4uMLMzewHlHszLg0LIvHxYZWdhl1eo0GpeB2n0OkcEm+y5DlT4wTssQGWxyADJQ37IvHxYZWTgAGahp2ZeriowsHIYMmFr25USRkYV3TAYtgIvvvAywLftyosjIwk4y5vbSrAzQS9lyosjIwtvRa7UfjcsAsZQtJ4qMLByeDFVdypYTRUYWDlIGSkvZcqLIyMKhygCmS9lyosjIwgHLgJq+401kFMbq4ejM2e6Ro3HpjdXaGPTVhXfG5/8yHA49lIHsxwRFRmFEEb713NLBQ+RbZktjqRd9/nSiFF7/Y92Pe9mMlslAYZ9DZGTj4GpkI2M6Pv0547eXOUazMlD8YHyRMRlJl4pyQ2FpiZC0Dc8yTcsAEIuMUtjprjK5fshQzFLWdJrIYGY2LeJQg6nQChmA0peyptNEBjOzaRGHGkyFtsiAmm6fiwz7EYYM2LXstRSRQRRxqOF2tYZkwKJlr1UQGUQRhxpuV2tOBupa9lqFEGRwd9pJ0fxPMdQVd1MGjC17rUIYMujbGp4MxbfstQoiw254IwOGfQ6RwczMNHySAaplr1UQGXbDMxkg9zlEBjMz0/BPBvR9DpHBzMw0tuet1C2Tgco+h8hgZuY85i7QvAzQS1kw9y8QGXMP8v45V6CK7KYMRSxlwdy/MGTs3E/7uVWgiuyyDFSXsmDun8iwGz7JQGkpC+b+iQy74ZkMlH6vrBcykgRHjsW9XsR11CbR/oa6+mGapnlQZOjnaW9NWGwZ3S6eOdNdXtbziOQTp9Q/zg/H41bIKBSqr7w7MlDZ51hoGQAeP9GxlAFgZTU6fqLTIhl2lXdNBor7HIsuA4C9jMnY/5DDWxCYwkx8bnSNy4B5KcvF2ymDmoQpmRv2t9VvGcqwlOXiLZZBhUWGMdl86+mlLHeayMgLcxX8kYHSjwmKDMtMtoJXMjBjyx4iw24arqNNMjBLyx4iw24arqNlMuDcsofIsE6eD0zjMuDWsod3MujKtpmmsosvQzm07CEyrMt6IQO2LXuIDOuyvsiAVcseIsO6rEcyQO5ziAxDpqmsXzKg73OIDEOmqex8MsirNisDppY9RMbspWeh0jIZYFv2CEIGGW1GBlehORmKXsoibBnzlSZfOjiNlsgAsZTFosrg9jpFhmvyNBhTN1tkWAzfZaD6S4dFhuXYARlc8aZkQHtrQmMykgSPPREfWIli4heobxVJFe7fVVcujYeDPCwy9PO2QwbK+xxNfs947In44GqNDABxhAMr0clT2ceNt0FGTdxptEkGCvscDT+bHFiJ6Ewqum856u2J2ixjfiqNy0C+z9H864za7xl6vkO6y3939id3rG+4szn6Ug3LUJMPxm9cBp3JRvlnE4fSXAWRsfU3uZRlT9spGS6b2CKDmNQOyACUvpRlTxMZNRUcr8hcqi0yYN2yFxl1FRyvyFyqRTJg17IXGXUVqGR3Ku2SAYuWvciwqTLX2eQ5jctAXcvedxncP2UbniC2qUJzMpSxZb94MpzeW8TOYltkzFGkJTLAt+zbLcMl2b6yyKgk0/scuyzD6WaLDNfk2WSAatmLjFmGfzKg73OIjBnG/DK0Wlq9XZeByj6HyJhhkDJmLNkmGSjucwQogyztdF+3UwZXoSEZarrPITIM12LLWgedRktkgF7Kou0yyCgLwPp2baeMWY20RwaIpSwWVgYZd5Vhlx+CDFSXshAZ1slccP7nFbRCBvR9DpFhlcwFPZKByj6HyLBKnvGw3WiNDBT3OUSGVbLdYe4rZ3+NxmVgus8hMqyS7Q5nXzlXGy2ToSb7HB7JsL0hnAyystNdnlEGeblGZYBbynKniQyLyp7IALmU5U7bQRl0NhMTGbsiA3O17EVGNdkrGZi9ZS8yqslzySAv3KwMzNiyFxn6GaryeKbRJhmYpWUvMvQzfJShnFv2OyZjPHaTMRoR0eGIqcAVGRLJ/b7bU8qgT10OiDYTLdk4+vmHjlDldl8G3Fr2O/k9486tVA9yMjY21EC7hQpYuzJOFfW1pb/x4Ma1VE9ev62urxGToYaCwsX3xtXLAVDovPWwXREAiPpx5+KB6kwblQGg88wXf6yftssylMK9uyrporcnikufNURl3ksvv59W/tNPkjc3cP+uWjkYL/UKHwVDXfGTB+rtt8ZXP0hLFfK/3r8wPvzI5DOoDL9bVA36eO+d8WuvDkaj8nUUAHTW9kfjKH10A70xU2GSHEXXl7vnTsXXllslA0D0wx88qGTsvgyqsMPrDNNLB6fXGdxLByLeuve1cskzy4BVy15kVONByEB9y15kVOOhyEBNy15kVOMByVCmlr3IqMbDkgG2ZS8yqvHgZIBu2YuMajxEGSBa9iKjGg9UBnQcIqP8KFwZqOAQGeVHQctA6TdSi4zSo9BlYLrPITLKj0QGVNaVFRmlRyIji8cio/xIZGzFqd9MITKMyYHIQPWD8fnTRAZxntcyYN2yJ4uJDOfkBZIBu5Y9WUxkOCcvlgxYtOzJYiLDOXnhZKi6lj1ZTGQ4Jy+iDBhb9mQxkeGcvKAywLfsyWIiwzl5cWWAadmTxUSGc/JCywDVsieLiQzn5EWXAa1lTxYTGc7JHshAuWVPFhMZzsl+yEChZU8eFxnOyd7IUHnLnjwuMpyTfZIBIBYZxHkiAwDdshcZ7sn+yYD9PofIMCR7KQOW+xwiw5DsqwzY7HOIDEOyxzJQu88hMgzJfstQ5n0OkWFI9l4GDPscIsOQHIIMAP8HYGipNIIxZrsAAAAASUVORK5CYII="/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  /* Surface – deeper at base, lifted cards */
+  --bg:#0a0a10;
+  --s1:#15151e;
+  --s2:#1f1f2b;
+  --s3:#2a2a38;
+  --s4:#363645;
+
+  /* Borders */
+  --b1:rgba(255,255,255,.05);
+  --b2:rgba(255,255,255,.10);
+  --b3:rgba(255,255,255,.16);
+
+  /* Text */
+  --tx:#f5f4fb;
+  --tm:#9090a8;
+  --td:#52526a;
+
+  /* Purple primary, mint for positive, red for expense */
+  --ac:#7c6ff7;
+  --ac-d:#5a4ef0;
+  --ac-l:#a89cff;
+  --ac-soft:rgba(124,111,247,.13);
+  --ac2:#5de6b8;
+  --err:#f47070;
+  --warn:#f5bc4a;
+
+  --r:22px;        /* main card radius */
+  --rs:16px;       /* small */
+  --rp:999px;      /* pill */
+
+  --sb:env(safe-area-inset-bottom,0px);
+  --st:env(safe-area-inset-top,0px);
+}
+@media(prefers-color-scheme:light){:root{
+  --bg:#f3f1fb;--s1:#fff;--s2:#ebe7f7;--s3:#dcd6ee;--s4:#cdc6e4;
+  --b1:rgba(0,0,0,.05);--b2:rgba(0,0,0,.10);--b3:rgba(0,0,0,.16);
+  --tx:#1a1830;--tm:#6a6880;--td:#a4a2b8;
+  --ac:#6a5cf0;--ac-d:#5a4ef0;--ac-l:#9c8ff8;--ac2:#1fbe8e;
+  --ac-soft:rgba(106,92,240,.10);
+}}
+
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{
+  background:
+    radial-gradient(ellipse 70% 40% at 100% -5%, rgba(124,111,247,.20), transparent 55%),
+    radial-gradient(ellipse 50% 30% at 0% 60%, rgba(124,111,247,.08), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+
+.shell{width:100%;max-width:430px;margin:0 auto;height:100dvh;height:100svh;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.safe-top{height:var(--st);flex-shrink:0}
+
+/* ── Header (greeting style) ── */
+.hdr{padding:14px 20px 8px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.hdr-l{display:flex;flex-direction:column;gap:2px}
+.app-name{font-size:21px;font-weight:700;color:var(--tx);letter-spacing:-.5px;line-height:1.1}
+.hdr-date{font-size:12px;color:var(--tm);font-variant-numeric:tabular-nums;font-weight:500}
+.hdr-r{display:flex;gap:8px}
+.hdr-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--s1);border:1px solid var(--b1);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--tx);cursor:pointer;font-family:inherit;
+  transition:all .15s;
+}
+.hdr-btn:active{transform:scale(.92);background:var(--s2)}
+.hdr-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hdr-btn.dot::after{
+  content:'';position:absolute;top:10px;right:10px;
+  width:8px;height:8px;border-radius:50%;background:var(--ac2);
+  border:2px solid var(--bg);
+}
+.hdr-btn{position:relative}
+
+/* ── Hero card – compact, gradient pill ── */
+.hero{padding:6px 16px 14px;flex-shrink:0}
+.hero-card{
+  position:relative;
+  padding:18px 22px 18px;
+  background:linear-gradient(135deg, #5a4ef0 0%, #8b7df8 55%, #b9aff9 100%);
+  border-radius:var(--r);
+  overflow:hidden;
+  box-shadow:0 14px 40px -12px rgba(124,111,247,.55), 0 2px 0 rgba(255,255,255,.08) inset;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.hero-card::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255,255,255,.22), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(0,0,0,.18), transparent 50%);
+  pointer-events:none;
+}
+.hero-l{position:relative;flex:1;min-width:0}
+.hero-lbl{font-size:11px;color:rgba(255,255,255,.78);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.hero-amt{font-size:30px;font-weight:300;letter-spacing:-1px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.hero-amt .cur{font-size:14px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.75);margin-right:3px;vertical-align:3px}
+.hero-sub{margin-top:8px;font-size:11px;color:rgba(255,255,255,.72);display:flex;align-items:center;gap:5px}
+.hero-sub b{color:#fff;font-weight:600}
+.hero-add{
+  width:46px;height:46px;border-radius:50%;
+  background:#fff;border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;position:relative;
+  box-shadow:0 4px 14px rgba(0,0,0,.15);
+  transition:transform .12s;
+}
+.hero-add:active{transform:scale(.92)}
+.hero-add svg{width:22px;height:22px;stroke:var(--ac-d);fill:none;stroke-width:2.4;stroke-linecap:round}
+
+/* ── Scroll area ── */
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:14px}
+.scroll::-webkit-scrollbar{display:none}
+.sec{display:none}.sec.on{display:block}
+
+/* ── Section header (with "See all") ── */
+.sec-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px 10px;
+}
+.sec-hd-t{font-size:16px;font-weight:700;color:var(--tx);letter-spacing:-.3px}
+.see-all{
+  background:none;border:none;font-family:inherit;
+  font-size:12px;font-weight:600;color:var(--ac);
+  cursor:pointer;padding:4px 6px;border-radius:6px;
+}
+.see-all:active{background:var(--ac-soft)}
+
+/* ── Category cards grid (like "Upcoming payment") ── */
+.cat-grid-ov{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+  padding:0 16px 14px;
+}
+.cat-card{
+  position:relative;
+  background:var(--s1);border:1px solid var(--b1);
+  border-radius:var(--r);
+  padding:16px 16px 18px;
+  cursor:pointer;
+  transition:transform .12s,background .15s;
+  min-height:130px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;
+}
+.cat-card:active{transform:scale(.97)}
+.cat-card.featured{
+  background:linear-gradient(135deg, var(--ac-d) 0%, var(--ac) 100%);
+  border-color:transparent;
+  box-shadow:0 12px 32px -12px rgba(124,111,247,.5);
+}
+.cat-card.featured::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 20%, rgba(255,255,255,.15), transparent 50%);
+  pointer-events:none;
+}
+.cat-card-top{display:flex;align-items:center;justify-content:space-between;position:relative}
+.cat-card-ico{
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+.cat-card.featured .cat-card-ico{background:#fff}
+.cat-card-pct{
+  font-size:10px;font-weight:700;
+  color:var(--tm);
+  background:var(--s2);padding:4px 8px;border-radius:var(--rp);
+  font-variant-numeric:tabular-nums;
+}
+.cat-card.featured .cat-card-pct{
+  background:rgba(255,255,255,.18);color:#fff;
+}
+.cat-card-bot{position:relative}
+.cat-card-nm{
+  font-size:14px;font-weight:600;color:var(--tx);
+  letter-spacing:-.2px;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cat-card.featured .cat-card-nm{color:#fff}
+.cat-card-amt{
+  font-size:18px;font-weight:700;color:var(--tx);
+  letter-spacing:-.4px;margin-top:4px;
+  font-variant-numeric:tabular-nums;
+}
+.cat-card.featured .cat-card-amt{color:#fff}
+.cat-card-cnt{
+  font-size:10px;color:var(--tm);
+  margin-top:2px;font-weight:500;
+}
+.cat-card.featured .cat-card-cnt{color:rgba(255,255,255,.75)}
+
+/* ── Trend chart card ── */
+.trend-card{
+  margin:0 16px 12px;
+  background:var(--s1);
+  border:1px solid var(--b1);
+  border-radius:var(--r);
+  overflow:hidden;
+}
+.trend-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px 8px;
+}
+.trend-hd-t{font-size:13px;font-weight:700;color:var(--tx);letter-spacing:-.2px}
+.trend-hd-y{font-size:11px;color:var(--tm);font-weight:600;font-variant-numeric:tabular-nums}
+.trend-wrap{padding:8px 16px 18px}
+.trend-bars{display:flex;align-items:flex-end;gap:5px;height:84px}
+.t-col{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+  cursor:pointer;background:none;border:none;padding:2px 0;
+  font-family:inherit;border-radius:6px;
+  transition:background .15s,transform .12s;
+}
+.t-col:active{background:var(--s2);transform:scale(.94)}
+.t-col.empty{cursor:default}
+.t-col.empty:active{background:none;transform:none}
+.t-bar{width:100%;border-radius:5px 5px 2px 2px;min-height:3px;transition:height .55s cubic-bezier(.4,0,.2,1)}
+.t-bar.cur{background:linear-gradient(180deg,var(--ac-l) 0%, var(--ac-d) 100%);box-shadow:0 0 14px rgba(124,111,247,.45)}
+.t-bar.old{background:var(--s3)}
+.t-lbl{font-size:9.5px;color:var(--td);font-weight:600;font-variant-numeric:tabular-nums}
+.t-col.sel .t-lbl{color:var(--ac)}
+.t-col.sel .t-bar.old{background:var(--s4)}
+
+/* ── Month detail ── */
+.month-detail{
+  margin:0 16px 12px;
+  background:var(--s1);border:1px solid var(--b1);
+  border-radius:var(--r);overflow:hidden;display:none;
+}
+.month-detail.on{display:block}
+.md-hd{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--b1)}
+.md-nav{
+  background:var(--s2);border:1px solid var(--b1);border-radius:50%;
+  width:36px;height:36px;color:var(--tx);font-size:17px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-family:inherit;flex-shrink:0;transition:all .15s;
+}
+.md-nav:active{background:var(--s3);transform:scale(.9)}
+.md-nav:disabled{opacity:.3;cursor:default}
+.md-title{flex:1;font-size:14px;font-weight:700;text-align:center;text-transform:capitalize}
+.md-sum{padding:18px 20px;border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;align-items:baseline}
+.md-sum-l{font-size:11px;color:var(--tm);text-transform:uppercase;letter-spacing:.10em;font-weight:700}
+.md-sum-v{font-size:24px;font-weight:300;letter-spacing:-.6px;color:var(--ac2);font-variant-numeric:tabular-nums}
+.md-list{max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.md-row{display:flex;align-items:center;gap:12px;padding:12px 18px}
+.md-row + .md-row{border-top:1px solid var(--b1)}
+.md-ico{
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+.md-info{flex:1;min-width:0}
+.md-nm{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx)}
+.md-mt{font-size:11px;color:var(--td);margin-top:2px;font-weight:500}
+.md-amt{font-size:14px;font-weight:700;color:var(--err);font-variant-numeric:tabular-nums;flex-shrink:0;letter-spacing:-.2px}
+.md-empty{padding:32px 16px;text-align:center;color:var(--td);font-size:13px}
+
+/* ── Search bar (pill, big) ── */
+.search-wrap{padding:0 16px 12px;position:relative}
+.search-fi{
+  width:100%;min-height:48px;padding:13px 44px 13px 44px;
+  background:var(--s1);border:1px solid var(--b1);
+  border-radius:var(--rp);
+  color:var(--tx);font-size:14px;font-family:inherit;
+  outline:none;-webkit-appearance:none;
+  transition:border-color .15s,background .15s;
+}
+.search-fi:focus{border-color:var(--ac);background:var(--s2)}
+.search-fi::placeholder{color:var(--td)}
+.search-ico{position:absolute;left:32px;top:50%;transform:translateY(-50%);color:var(--tm);font-size:13px;pointer-events:none}
+.search-clr{position:absolute;right:28px;top:50%;transform:translateY(-50%);background:var(--s3);border:none;color:var(--tm);width:24px;height:24px;border-radius:50%;font-size:11px;cursor:pointer;display:none;align-items:center;justify-content:center}
+.search-clr.on{display:flex}
+
+/* ── Filter pills ── */
+.filter-row{display:flex;gap:7px;padding:2px 16px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.f-btn{
+  flex-shrink:0;min-height:36px;padding:0 16px;
+  border-radius:var(--rp);
+  font-size:12.5px;font-weight:600;font-family:inherit;
+  border:1px solid var(--b1);background:var(--s1);color:var(--tm);
+  cursor:pointer;white-space:nowrap;transition:all .15s;
+  display:flex;align-items:center;gap:5px;
+}
+.f-btn.on{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 4px 12px -4px rgba(124,111,247,.5)}
+.f-btn:active{transform:scale(.95)}
+
+/* ── Expense list (referansebildets transaksjonsstil) ── */
+.exp-list{display:flex;flex-direction:column;padding:0 16px;gap:8px}
+.ei{position:relative;border-radius:var(--rs);overflow:hidden;touch-action:pan-y}
+.ei-hint{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(244,112,112,.4) 40%,var(--err));display:flex;align-items:center;justify-content:flex-end;padding-right:22px;border-radius:var(--rs);opacity:0}
+.ei-hint span{color:#fff;font-size:12px;font-weight:700}
+.ei-inner{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  background:var(--s1);border:1px solid var(--b1);
+  border-radius:var(--rs);will-change:transform;min-height:64px;
+  transition:background .15s;
+}
+.ei-inner:active{background:var(--s2)}
+.ei-ico{
+  width:42px;height:42px;border-radius:50%;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(0,0,0,.10);
+}
+.ei-info{flex:1;min-width:0}
+.ei-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px;color:var(--tx)}
+.ei-meta{font-size:11px;color:var(--td);margin-top:3px;font-weight:500}
+.ei-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.ei-amt{font-size:14px;font-weight:700;color:var(--err);font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.del{background:none;border:none;color:var(--td);font-size:14px;cursor:pointer;min-width:28px;min-height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px;transition:color .15s}
+.del:active{color:var(--err);background:rgba(244,112,112,.1)}
+
+/* ── Form ── */
+.form{padding:4px 16px 0;display:flex;flex-direction:column;gap:14px}
+.fl{font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--tm);margin-bottom:7px;display:block}
+.fi{
+  width:100%;min-height:54px;padding:14px 18px;
+  background:var(--s1);border:1px solid var(--b1);
+  border-radius:var(--rs);color:var(--tx);
+  font-size:16px;font-family:inherit;outline:none;-webkit-appearance:none;
+  transition:border-color .15s,background .15s;
+}
+.fi:focus{border-color:var(--ac);background:var(--s2);box-shadow:0 0 0 4px var(--ac-soft)}
+.fi::placeholder{color:var(--td)}
+.fi.err{border-color:var(--err);animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+
+/* ── Category select grid in Add ── */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.cb{
+  min-height:54px;padding:11px 13px;
+  background:var(--s1);border:1px solid var(--b1);
+  border-radius:var(--rs);
+  color:var(--tm);font-size:13px;font-weight:500;font-family:inherit;
+  cursor:pointer;display:flex;align-items:center;gap:10px;
+  transition:all .15s;
+}
+.cb-ico{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  background:#fff;flex-shrink:0;
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+.cb:active{transform:scale(.97)}
+.cb.on{
+  border-color:var(--ac);background:var(--ac-soft);color:var(--tx);
+  box-shadow:0 0 0 3px rgba(124,111,247,.10);
+}
+
+/* ── Primary button ── */
+.add-btn{
+  width:100%;min-height:56px;margin-top:6px;
+  background:linear-gradient(135deg, var(--ac) 0%, var(--ac-d) 100%);
+  border:none;border-radius:var(--rs);
+  color:#fff;font-size:15px;font-weight:700;font-family:inherit;
+  cursor:pointer;letter-spacing:-.1px;
+  box-shadow:0 10px 28px -8px rgba(124,111,247,.55);
+  transition:transform .12s,box-shadow .15s;
+}
+.add-btn:active{transform:scale(.98);box-shadow:0 4px 14px -4px rgba(124,111,247,.4)}
+.add-btn:disabled{opacity:.55;cursor:default}
+
+/* Secondary buttons */
+.data-row{display:flex;gap:8px;margin-top:4px}
+.db{
+  flex:1;min-height:48px;
+  background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);
+  color:var(--tm);font-size:12.5px;font-weight:600;font-family:inherit;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:all .15s;
+}
+.db:active{color:var(--tx);background:var(--s2)}
+input[type=file]{display:none}
+
+.settings-row{display:flex;gap:8px;margin-top:6px;margin-bottom:8px}
+.cur-select{
+  flex:1;min-height:48px;
+  background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);
+  color:var(--tm);font-size:12.5px;font-weight:600;font-family:inherit;
+  padding:0 14px;outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%239090a8' fill='none' stroke-width='1.5' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 14px center;
+}
+
+/* Edit banner */
+.edit-banner{
+  margin:0 16px 12px;padding:12px 16px;
+  background:var(--ac-soft);border:1px solid var(--ac);
+  border-radius:var(--rs);
+  font-size:13px;color:var(--ac);
+  display:none;align-items:center;gap:10px;
+}
+.edit-banner.on{display:flex}
+.edit-banner b{font-weight:700;color:var(--tx)}
+.edit-cancel{
+  margin-left:auto;background:rgba(255,255,255,.08);border:none;
+  color:var(--ac);font-size:12px;font-weight:700;cursor:pointer;
+  padding:6px 12px;border-radius:var(--rp);font-family:inherit;
+}
+.edit-cancel:active{background:rgba(255,255,255,.12)}
+
+/* ── Modal ── */
+.modal-bg{position:fixed;inset:0;background:rgba(8,8,11,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:1000;padding:22px}
+.modal-bg.on{display:flex}
+.modal{
+  width:100%;max-width:380px;
+  background:var(--s1);border:1px solid var(--b2);
+  border-radius:var(--r);overflow:hidden;
+  animation:modal-in .25s cubic-bezier(.2,.9,.3,1.2);
+  box-shadow:0 24px 60px -12px rgba(0,0,0,.7);
+}
+@keyframes modal-in{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-hd{padding:20px 22px 6px;font-size:16px;font-weight:700;color:var(--tx);letter-spacing:-.3px}
+.modal-bd{padding:6px 22px 18px;font-size:13px;color:var(--tm);line-height:1.55}
+.modal-ft{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--b1);background:rgba(0,0,0,.18)}
+.mb{
+  flex:1;min-height:46px;
+  border-radius:var(--rs);border:1px solid var(--b2);
+  background:transparent;color:var(--tx);
+  font-size:13px;font-weight:600;font-family:inherit;
+  cursor:pointer;transition:all .15s;
+}
+.mb:active{transform:scale(.97)}
+.mb.primary{background:linear-gradient(135deg, var(--ac) 0%, var(--ac-d) 100%);border-color:var(--ac);color:#fff}
+.mb.danger{color:var(--err);border-color:rgba(244,112,112,.4)}
+.mb.danger:active{background:rgba(244,112,112,.12)}
+
+/* ── Bottom navigation – pill with floating center button (referansestil) ── */
+.nav-wrap{
+  flex-shrink:0;
+  padding:8px 16px calc(10px + var(--sb));
+  position:relative;
+}
+.nav{
+  background:var(--s1);
+  border:1px solid var(--b1);
+  border-radius:var(--rp);
+  display:flex;
+  padding:6px;
+  gap:0;
+  box-shadow:0 12px 32px -12px rgba(0,0,0,.6);
+  position:relative;
+}
+.nb{
+  flex:1;min-height:50px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:none;border:none;cursor:pointer;
+  border-radius:var(--rp);
+  color:var(--tm);font-family:inherit;
+  transition:color .2s,background .2s,transform .12s;
+  position:relative;
+}
+.nb:active{transform:scale(.94)}
+.nb.on{color:var(--ac)}
+.nb.on::before{
+  content:'';position:absolute;top:8px;
+  width:5px;height:5px;border-radius:50%;background:var(--ac);
+  box-shadow:0 0 8px rgba(124,111,247,.8);
+}
+.nb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nb-lbl{font-size:9.5px;font-weight:700;letter-spacing:.02em;margin-top:1px}
+
+/* Floating add button (center) */
+.nb-add-float{
+  position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
+  width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(135deg, var(--ac) 0%, var(--ac-d) 100%);
+  border:4px solid var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  box-shadow:0 10px 28px -6px rgba(124,111,247,.6);
+  transition:transform .15s;
+  z-index:2;
+}
+.nb-add-float:active{transform:translate(-50%,-50%) scale(.92)}
+.nb-add-float svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round}
+.nb-spacer{flex:1;min-height:50px}
+
+/* ── Toast ── */
+.toast{
+  position:fixed;bottom:calc(100px + var(--sb));left:50%;
+  transform:translateX(-50%) translateY(14px);
+  background:var(--s2);border:1px solid var(--b2);
+  border-radius:var(--rp);
+  padding:10px 22px;font-size:13px;font-weight:600;color:var(--tx);
+  opacity:0;transition:opacity .22s,transform .22s;
+  pointer-events:none;white-space:nowrap;z-index:999;
+  box-shadow:0 12px 32px -8px rgba(0,0,0,.5);
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{color:var(--ac2)}
+.toast.bad{color:var(--err)}
+
+/* ── Savings ── */
+.sa-top{padding:0 20px 14px}
+.sa-total{
+  background:linear-gradient(135deg, #1ea077 0%, #5de6b8 100%);
+  border-radius:var(--r);
+  padding:18px 20px;
+  color:#fff;
+  display:flex;align-items:center;gap:14px;
+  box-shadow:0 12px 32px -12px rgba(93,230,184,.4);
+  position:relative;overflow:hidden;
+}
+.sa-total::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 20%, rgba(255,255,255,.18), transparent 50%);
+  pointer-events:none;
+}
+.sa-total-l{flex:1;position:relative}
+.sa-total-lbl{font-size:11px;color:rgba(255,255,255,.85);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.sa-total-amt{font-size:26px;font-weight:300;letter-spacing:-.8px;line-height:1;font-variant-numeric:tabular-nums}
+.sa-total-amt .cur{font-size:13px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.8);margin-right:3px;vertical-align:3px}
+.sa-total-sub{margin-top:7px;font-size:11px;color:rgba(255,255,255,.78)}
+.sa-total-ico{
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;position:relative;
+  border:2px solid rgba(255,255,255,.25);
+}
+
+.sa-add-btn{
+  width:calc(100% - 32px);margin:0 16px 14px;min-height:48px;
+  background:var(--s1);border:1.5px dashed var(--b3);
+  border-radius:var(--rs);
+  color:var(--ac);font-size:13.5px;font-weight:700;font-family:inherit;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .15s;
+}
+.sa-add-btn:active{transform:scale(.98);background:var(--ac-soft);border-color:var(--ac)}
+.sa-add-btn span.plus{font-size:18px;line-height:1}
+
+.sa-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+  padding:0 16px 14px;
+}
+.sa-card{
+  position:relative;
+  background:var(--s1);border:1px solid var(--b1);
+  border-radius:var(--r);
+  padding:16px 16px 18px;
+  cursor:pointer;
+  transition:transform .12s,background .15s;
+  min-height:170px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;
+  text-align:left;font-family:inherit;
+}
+.sa-card:active{transform:scale(.97)}
+.sa-card.done{
+  background:linear-gradient(135deg, rgba(93,230,184,.18) 0%, rgba(93,230,184,.06) 100%);
+  border-color:rgba(93,230,184,.35);
+}
+.sa-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sa-card-ico{
+  width:42px;height:42px;border-radius:50%;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+  flex-shrink:0;
+}
+.sa-card-pct{
+  font-size:10px;font-weight:700;
+  color:var(--tm);
+  background:var(--s2);padding:4px 9px;border-radius:var(--rp);
+  font-variant-numeric:tabular-nums;
+}
+.sa-card.done .sa-card-pct{background:var(--ac2);color:#0a3d2c}
+.sa-card-mid{margin-top:14px}
+.sa-card-nm{
+  font-size:14px;font-weight:600;color:var(--tx);
+  letter-spacing:-.2px;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sa-card-amt{
+  font-size:17px;font-weight:700;color:var(--tx);
+  letter-spacing:-.3px;margin-top:3px;
+  font-variant-numeric:tabular-nums;
+}
+.sa-card-goal{
+  font-size:11px;color:var(--tm);
+  margin-top:1px;font-weight:500;
+  font-variant-numeric:tabular-nums;
+}
+.sa-card-bar{
+  margin-top:10px;
+  height:5px;background:var(--s3);border-radius:3px;overflow:hidden;
+}
+.sa-card-fill{
+  height:100%;border-radius:3px;
+  background:linear-gradient(90deg, var(--ac) 0%, var(--ac-l) 100%);
+  transition:width .55s cubic-bezier(.4,0,.2,1);
+}
+.sa-card.done .sa-card-fill{
+  background:linear-gradient(90deg, var(--ac2) 0%, #b9f5dd 100%);
+}
+
+.sa-empty{
+  margin:0 16px;padding:36px 20px;
+  background:var(--s1);border:1px dashed var(--b2);
+  border-radius:var(--r);
+  text-align:center;color:var(--tm);font-size:13px;line-height:1.7;
+}
+.sa-empty b{color:var(--tx);display:block;font-size:15px;margin-bottom:6px}
+
+/* Savings modal-specific */
+.modal .sa-form{padding:0 22px 16px;display:flex;flex-direction:column;gap:12px}
+.modal .sa-form .fl{margin-top:6px;margin-bottom:5px}
+.modal .sa-emoji-grid{
+  display:grid;grid-template-columns:repeat(8,1fr);gap:5px;
+  padding:8px;background:var(--s2);border-radius:var(--rs);
+}
+.sa-emoji{
+  background:none;border:none;font-size:18px;cursor:pointer;
+  width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  border-radius:8px;transition:background .15s,transform .12s;
+  font-family:inherit;
+}
+.sa-emoji:active{transform:scale(.9)}
+.sa-emoji.on{background:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+
+.sa-action-row{display:flex;gap:8px;margin-top:6px}
+.sa-action-row .mb{padding:0 16px}
+
+.sa-detail-progress{
+  background:var(--s2);border-radius:var(--rs);padding:14px 16px;margin-top:4px;
+}
+.sa-detail-progress-bar{
+  height:8px;background:var(--s3);border-radius:4px;overflow:hidden;margin-top:8px;
+}
+.sa-detail-progress-fill{
+  height:100%;border-radius:4px;
+  background:linear-gradient(90deg, var(--ac) 0%, var(--ac-l) 100%);
+}
+.sa-detail-progress-l{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--tm)}
+.sa-detail-progress-l b{color:var(--tx);font-size:14px;font-weight:700}
+
+/* ── Savings/Investments toggle ── */
+.sa-toggle{
+  display:flex;gap:6px;
+  margin:0 16px 14px;
+  padding:5px;
+  background:var(--s1);
+  border:1px solid var(--b1);
+  border-radius:var(--rp);
+}
+.sa-tg{
+  flex:1;min-height:38px;
+  background:none;border:none;
+  border-radius:var(--rp);
+  color:var(--tm);font-size:13px;font-weight:600;font-family:inherit;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:all .2s;
+}
+.sa-tg.on{
+  background:linear-gradient(135deg, var(--ac) 0%, var(--ac-d) 100%);
+  color:#fff;
+  box-shadow:0 4px 12px -4px rgba(124,111,247,.5);
+}
+.sa-tg:active{transform:scale(.96)}
+
+/* ── Investments ── */
+.in-total{
+  background:linear-gradient(135deg, #2a52d6 0%, #7c6ff7 60%, #b9aff9 100%);
+}
+
+/* Index card – portfolio summary with sparkline */
+.in-index{
+  margin:0 16px 12px;
+  background:var(--s1);
+  border:1px solid var(--b1);
+  border-radius:var(--r);
+  padding:18px 20px 16px;
+  position:relative;
+  overflow:hidden;
+}
+.in-index::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 100% 0%, rgba(124,111,247,.10), transparent 60%);
+  pointer-events:none;
+}
+.in-index-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;position:relative}
+.in-index-l{flex:1;min-width:0}
+.in-index-lbl{font-size:11px;color:var(--tm);font-weight:700;letter-spacing:.10em;text-transform:uppercase;margin-bottom:4px}
+.in-index-val{font-size:28px;font-weight:300;letter-spacing:-.8px;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums}
+.in-index-val .cur{font-size:13px;font-weight:500;letter-spacing:0;color:var(--tm);margin-right:3px;vertical-align:3px}
+.in-index-chg{font-size:13px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.1px}
+.in-index-chg.up{color:var(--ac2)}
+.in-index-chg.dn{color:var(--err)}
+.in-index-chg.zero{color:var(--tm)}
+.in-index-chg-pct{font-weight:600;color:var(--tm);margin-left:4px;font-size:12px}
+.in-index-r{display:flex;align-items:center;flex-shrink:0}
+.in-index-spark{width:96px;height:46px;display:block}
+.in-index-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  margin-top:14px;padding-top:14px;border-top:1px solid var(--b1);
+  position:relative;
+}
+.in-index-stat{display:flex;flex-direction:column;gap:3px}
+.in-index-stat-l{font-size:9.5px;color:var(--tm);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.in-index-stat-v{font-size:13px;font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:-.15px}
+
+.in-refresh{
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;color:#fff;
+  transition:transform .25s;
+}
+.in-refresh:active{transform:scale(.92)}
+.in-refresh.spinning svg{animation:spin 1s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.in-refresh svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.in-list{display:flex;flex-direction:column;gap:8px;padding:0 16px}
+.in-card{
+  background:var(--s1);border:1px solid var(--b1);
+  border-radius:var(--r);
+  padding:14px 16px;
+  cursor:pointer;
+  transition:transform .12s,background .15s;
+  display:block;width:100%;text-align:left;font-family:inherit;
+}
+.in-card:active{transform:scale(.985);background:var(--s2)}
+.in-card-row{display:flex;align-items:center;gap:12px}
+.in-card-ico{
+  width:42px;height:42px;border-radius:50%;
+  background:#fff;color:var(--ac-d);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;flex-shrink:0;
+  letter-spacing:-.3px;
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+.in-card-info{flex:1;min-width:0}
+.in-card-nm{
+  font-size:14px;font-weight:600;color:var(--tx);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  letter-spacing:-.2px;
+}
+.in-card-meta{font-size:11px;color:var(--td);margin-top:3px;font-weight:500}
+.in-card-r{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;gap:2px}
+.in-card-val{font-size:14px;font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.in-card-chg{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.in-card-chg.up{color:var(--ac2)}
+.in-card-chg.dn{color:var(--err)}
+.in-card-chg.zero{color:var(--tm)}
+.in-card-loading{font-size:11px;color:var(--td);font-style:italic}
+
+/* Investment detail modal */
+.in-detail-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  padding:14px 22px 0;
+}
+.in-stat{
+  background:var(--s2);
+  border-radius:var(--rs);
+  padding:12px 14px;
+}
+.in-stat-l{font-size:10px;color:var(--tm);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:4px}
+.in-stat-v{font-size:15px;font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.in-stat-v.up{color:var(--ac2)}
+.in-stat-v.dn{color:var(--err)}
+.in-detail-desc{
+  margin:14px 22px 8px;
+  padding:14px;
+  background:var(--s2);border-radius:var(--rs);
+  font-size:12.5px;line-height:1.6;color:var(--tm);
+}
+.in-detail-desc b{color:var(--tx);font-weight:600}
+
+/* Ticker suggestions in form */
+.in-ticker-row{position:relative}
+.in-suggest{
+  position:absolute;left:0;right:0;top:calc(100% + 4px);
+  background:var(--s2);border:1px solid var(--b2);
+  border-radius:var(--rs);
+  z-index:10;max-height:200px;overflow-y:auto;
+  display:none;
+}
+.in-suggest.on{display:block}
+.in-suggest-row{
+  padding:10px 14px;border-bottom:1px solid var(--b1);
+  cursor:pointer;display:flex;align-items:center;gap:10px;
+  transition:background .12s;
+}
+.in-suggest-row:last-child{border-bottom:none}
+.in-suggest-row:active{background:var(--s3)}
+.in-suggest-tk{
+  font-size:12px;font-weight:700;color:var(--ac);
+  font-family:'SF Mono',Menlo,monospace;
+  flex-shrink:0;min-width:54px;
+}
+.in-suggest-nm{font-size:12.5px;color:var(--tx);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Live price hint and shares preview */
+.fi-hint{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:6px;padding:0 4px;
+  font-size:11px;color:var(--tm);
+  min-height:16px;
+}
+.fi-hint a{
+  color:var(--ac);font-weight:600;cursor:pointer;text-decoration:none;
+  background:var(--ac-soft);padding:3px 8px;border-radius:var(--rp);
+}
+.fi-hint a:active{background:rgba(124,111,247,.25)}
+.fi-hint b{color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
+.fi-hint .loading{font-style:italic}
+
+.shares-preview{
+  background:var(--ac-soft);
+  border:1px solid var(--ac);
+  border-radius:var(--rs);
+  padding:12px 14px;
+  font-size:13px;color:var(--tx);
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:6px;
+}
+.shares-preview-l{color:var(--tm);font-weight:600}
+.shares-preview-v{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.2px;font-size:15px}
+.shares-preview.empty{
+  background:var(--s2);border-color:var(--b1);
+  color:var(--td);font-style:italic;font-size:12px;
+  justify-content:center;
+}
+
+/* Modal scrollable body for long content */
+.modal-bd-scroll{max-height:55vh;overflow-y:auto}
+
+.empty{text-align:center;padding:2.6rem 1rem;color:var(--td);font-size:13px;line-height:2}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="safe-top"></div>
+
+  <div class="hdr">
+    <div class="hdr-l">
+      <span class="app-name">Oversikt</span>
+      <span class="hdr-date" id="hdr-date"></span>
+    </div>
+    <div class="hdr-r">
+      <button class="hdr-btn" type="button" onclick="goSearch()" aria-label="Søk">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero" id="hero">
+    <div class="hero-card">
+      <div class="hero-l">
+        <div class="hero-lbl">Denne måneden</div>
+        <div class="hero-amt"><span class="cur" id="h-cur">kr</span><span id="h-val">0</span></div>
+        <div class="hero-sub">Totalt: <b id="h-tot">kr 0</b></div>
+      </div>
+      <button class="hero-add" type="button" onclick="go('add')" aria-label="Legg til utgift">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="scroll" id="scroll">
+
+    <!-- Overview -->
+    <div id="s-ov" class="sec on">
+      <div class="sec-hd">
+        <span class="sec-hd-t">Etter kategori</span>
+        <button class="see-all" type="button" onclick="go('hi')">Se alle</button>
+      </div>
+      <div class="cat-grid-ov" id="cat-rows"></div>
+
+      <div class="trend-card">
+        <div class="trend-hd">
+          <span class="trend-hd-t">Månedlig trend</span>
+          <span class="trend-hd-y" id="trend-hd">2026</span>
+        </div>
+        <div class="trend-wrap"><div class="trend-bars" id="t-bars"></div></div>
+      </div>
+
+      <div class="month-detail" id="month-detail">
+        <div class="md-hd">
+          <button class="md-nav" id="md-prev" type="button" onclick="navMonth(-1)" aria-label="Forrige måned">‹</button>
+          <div class="md-title" id="md-title"></div>
+          <button class="md-nav" id="md-next" type="button" onclick="navMonth(1)" aria-label="Neste måned">›</button>
+        </div>
+        <div class="md-sum">
+          <span class="md-sum-l">Totalt</span>
+          <span class="md-sum-v" id="md-total">kr 0</span>
+        </div>
+        <div class="md-list" id="md-list"></div>
+      </div>
+    </div>
+
+    <!-- Add -->
+    <div id="s-add" class="sec">
+      <div class="edit-banner" id="edit-banner">
+        <span>✎ Redigerer: <b id="edit-name"></b></span>
+        <button class="edit-cancel" type="button" onclick="cancelEdit()">Avbryt</button>
+      </div>
+      <div class="form">
+        <div>
+          <label class="fl" for="i-name">Beskrivelse</label>
+          <input id="i-name" class="fi" type="text" placeholder="f.eks. Dagligvarer, Netflix…" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"/>
+        </div>
+        <div>
+          <label class="fl" for="i-amt">Beløp (<span id="cur-lbl">kr</span>)</label>
+          <input id="i-amt" class="fi" type="number" placeholder="0" min="0" step="1" inputmode="decimal" enterkeyhint="done"/>
+        </div>
+        <div>
+          <label class="fl">Kategori</label>
+          <div class="cat-grid" id="cat-grid"></div>
+        </div>
+        <div>
+          <label class="fl" for="i-date">Dato</label>
+          <input id="i-date" class="fi" type="date"/>
+        </div>
+        <button id="add-btn" class="add-btn" type="button" onclick="doAdd()">Legg til utgift</button>
+        <div class="data-row">
+          <button class="db" onclick="doExport()">↑ Eksporter</button>
+          <label class="db">↓ Importer<input type="file" accept=".json" onchange="doImport(this)"/></label>
+        </div>
+        <div class="settings-row">
+          <select class="cur-select" id="cur-select" onchange="setCurrency(this.value)" aria-label="Valuta">
+            <option value="NOK">Valuta: kr (NOK)</option>
+            <option value="EUR">Valuta: € (EUR)</option>
+            <option value="USD">Valuta: $ (USD)</option>
+            <option value="SEK">Valuta: kr (SEK)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div id="s-hi" class="sec">
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input id="i-search" class="search-fi" type="search" placeholder="Søk etter navn eller dato…" autocomplete="off" autocorrect="off" spellcheck="false" oninput="setSearch(this.value)"/>
+        <button class="search-clr" id="search-clr" type="button" onclick="clearSearch()" aria-label="Tøm søk">✕</button>
+      </div>
+      <div class="filter-row" id="f-row"></div>
+      <div class="exp-list" id="exp-list"></div>
+    </div>
+
+    <!-- Savings -->
+    <div id="s-sa" class="sec">
+      <div class="sa-toggle">
+        <button class="sa-tg on" type="button" data-v="savings" onclick="setSaView('savings')">🎯 Sparing</button>
+        <button class="sa-tg" type="button" data-v="invest" onclick="setSaView('invest')">📈 Investeringer</button>
+      </div>
+
+      <!-- Pane 1: Savings -->
+      <div id="sa-pane-savings">
+        <div class="sa-top">
+          <div class="sa-total">
+            <div class="sa-total-l">
+              <div class="sa-total-lbl">Spart totalt</div>
+              <div class="sa-total-amt"><span class="cur" id="sa-cur">kr</span><span id="sa-tot">0</span></div>
+              <div class="sa-total-sub" id="sa-sub">Ingen mål ennå</div>
+            </div>
+            <div class="sa-total-ico">🎯</div>
+          </div>
+        </div>
+        <button class="sa-add-btn" type="button" onclick="openSavingsForm()">
+          <span class="plus">+</span> Nytt sparemål
+        </button>
+        <div id="sa-list"></div>
+      </div>
+
+      <!-- Pane 2: Investments -->
+      <div id="sa-pane-invest" style="display:none">
+        <div class="sa-top">
+          <div class="sa-total in-total">
+            <div class="sa-total-l">
+              <div class="sa-total-lbl">Portefølje</div>
+              <div class="sa-total-amt"><span class="cur" id="in-cur">kr</span><span id="in-tot">0</span></div>
+              <div class="sa-total-sub" id="in-sub">Ingen investeringer ennå</div>
+            </div>
+            <button class="in-refresh" type="button" onclick="refreshAllInvestments()" aria-label="Oppdater kurser">
+              <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3.5-7.1"/><path d="M21 4v5h-5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="in-index-card"></div>
+        <button class="sa-add-btn" type="button" onclick="openInvestmentForm()">
+          <span class="plus">+</span> Ny investering
+        </button>
+        <div id="in-list"></div>
+      </div>
+    </div>
+
+  </div><!-- /scroll -->
+
+  <div class="nav-wrap">
+    <nav class="nav">
+      <button class="nb on" id="nb-ov" onclick="go('ov')" aria-label="Oversikt">
+        <svg viewBox="0 0 24 24"><path d="M3 12L12 4l9 8"/><path d="M5 10v10h14V10"/></svg>
+        <span class="nb-lbl">Hjem</span>
+      </button>
+      <button class="nb" id="nb-hi" onclick="go('hi')" aria-label="Historikk">
+        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <span class="nb-lbl">Historikk</span>
+      </button>
+      <button class="nb-add-float" id="nb-add" type="button" onclick="go('add')" aria-label="Legg til">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="nb-spacer"></div>
+      <button class="nb" id="nb-sa" onclick="go('sa')" aria-label="Sparing">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+        <span class="nb-lbl">Sparing</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<div id="modal-bg" class="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-hd" id="modal-title"></div>
+    <div class="modal-bd" id="modal-body"></div>
+    <div class="modal-ft" id="modal-footer"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const CATS={
+  food:         {l:'Mat & dagligvarer', i:'🛒', c:'#5de6b8'},
+  transport:    {l:'Transport',         i:'🚌', c:'#60a5fa'},
+  housing:      {l:'Bolig',             i:'🏠', c:'#a78bfa'},
+  clothing:     {l:'Klær',              i:'👗', c:'#f472b6'},
+  subscriptions:{l:'Abonnement',        i:'📱', c:'#fbbf24'},
+  health:       {l:'Helse',             i:'💊', c:'#f87171'},
+  entertainment:{l:'Underholdning',     i:'🎉', c:'#34d399'},
+  other:        {l:'Annet',             i:'📦', c:'#94a3b8'}
+};
+
+// ── Storage (localStorage with fallback) ──
+function load(){
+  try{const d=localStorage.getItem('utg_v2');return d?JSON.parse(d).filter(e=>e&&e.id&&e.name&&e.amount&&e.cat&&e.date):[];}
+  catch{return[];}
+}
+function save(arr){try{localStorage.setItem('utg_v2',JSON.stringify(arr));}catch(e){toast('Lagring feilet','bad');}}
+
+// ── Currency ──
+const CURRENCIES={
+  NOK:{sym:'kr',pos:'before',sep:'\u00A0',locale:'nb-NO'},
+  EUR:{sym:'€', pos:'before',sep:'\u00A0',locale:'nb-NO'},
+  USD:{sym:'$', pos:'before',sep:'',     locale:'en-US'},
+  SEK:{sym:'kr',pos:'after', sep:'\u00A0',locale:'sv-SE'}
+};
+function loadCur(){try{return localStorage.getItem('utg_cur')||'NOK';}catch{return'NOK';}}
+function saveCur(c){try{localStorage.setItem('utg_cur',c);}catch{}}
+let CUR=loadCur();
+
+let EX=load();
+
+// ── Savings storage ──
+function loadSavings(){
+  try{
+    const d=localStorage.getItem('utg_sparing');
+    if(!d)return[];
+    return JSON.parse(d).filter(s=>s&&s.id&&s.name&&typeof s.goal==='number'&&typeof s.current==='number');
+  }catch{return[];}
+}
+function saveSavings(arr){
+  try{localStorage.setItem('utg_sparing',JSON.stringify(arr));}
+  catch(e){toast('Kunne ikke lagre','bad');}
+}
+let SA=loadSavings();
+let SA_EDIT_ID=null;  // id of savings goal being edited
+let SA_EMOJI='🎯';     // currently selected emoji in form
+
+// Available emojis for savings goals
+const SA_EMOJIS=['🎯','✈️','🏖️','🏠','🚗','💍','🎓','💻','📱','🎮','🚲','🏍️','⛵','🎸','📷','🎁','💰','🐾','👶','💒','🏥','🛋️','👗','👟'];
+
+// ── Investments storage ──
+function loadInvestments(){
+  try{
+    const d=localStorage.getItem('utg_invest');
+    if(!d)return[];
+    return JSON.parse(d).filter(i=>i&&i.id&&i.ticker&&i.name&&typeof i.shares==='number'&&typeof i.buyPrice==='number');
+  }catch{return[];}
+}
+function saveInvestments(arr){
+  try{localStorage.setItem('utg_invest',JSON.stringify(arr));}
+  catch{toast('Kunne ikke lagre','bad');}
+}
+let INV=loadInvestments();
+let INV_EDIT_ID=null;
+
+// Portfolio history – daily snapshots of total value for sparkline
+function loadPortfolioHistory(){
+  try{
+    const d=localStorage.getItem('utg_invest_history');
+    if(!d)return[];
+    return JSON.parse(d).filter(x=>x&&x.date&&typeof x.value==='number');
+  }catch{return[];}
+}
+function savePortfolioHistory(arr){
+  try{localStorage.setItem('utg_invest_history',JSON.stringify(arr));}catch{}
+}
+let INV_HISTORY=loadPortfolioHistory();
+
+// Record today's portfolio value (one snapshot per day, latest wins)
+function snapshotPortfolio(value){
+  if(!INV.length)return;
+  const t=today();
+  const idx=INV_HISTORY.findIndex(x=>x.date===t);
+  if(idx>=0){
+    INV_HISTORY[idx].value=value;
+  }else{
+    INV_HISTORY.push({date:t,value});
+  }
+  // Keep last 90 days
+  INV_HISTORY=INV_HISTORY.slice(-90);
+  savePortfolioHistory(INV_HISTORY);
+}
+
+// In-memory cache for live quotes (cleared on reload)
+const QUOTE_CACHE={};
+let LAST_REFRESH=0;
+
+// Curated list of popular tickers for autocomplete
+const POPULAR_TICKERS=[
+  // US tech
+  {t:'AAPL',n:'Apple Inc.',s:'Teknologi',d:'Apple designer, utvikler og selger forbrukerelektronikk, programvare og tjenester. Mest kjent for iPhone, Mac, iPad, Apple Watch og App Store.'},
+  {t:'MSFT',n:'Microsoft',s:'Teknologi',d:'Microsoft utvikler programvare, skytjenester (Azure), Office, Windows og spillkonsollen Xbox.'},
+  {t:'GOOGL',n:'Alphabet (Google)',s:'Teknologi',d:'Morselskapet til Google. Største inntektskilde er annonser via søk og YouTube. Eier også Android, Chrome og Waymo.'},
+  {t:'AMZN',n:'Amazon',s:'Forbruk/Tech',d:'Verdens største nettbutikk og leder innen skytjenester via AWS. Eier også Prime Video, Twitch og Whole Foods.'},
+  {t:'META',n:'Meta Platforms',s:'Teknologi',d:'Eier Facebook, Instagram, WhatsApp og Threads. Investerer tungt i VR/AR via Reality Labs.'},
+  {t:'TSLA',n:'Tesla',s:'Bil/Energi',d:'Produserer elbiler, batterier og solenergi-løsninger. Ledet av Elon Musk.'},
+  {t:'NVDA',n:'NVIDIA',s:'Halvledere',d:'Verdensledende på grafikkbrikker (GPU) for spill, profesjonell visualisering og AI-databehandling.'},
+  {t:'NFLX',n:'Netflix',s:'Underholdning',d:'Strømmetjeneste for film og serier med over 250 millioner abonnenter globalt.'},
+  {t:'AMD',n:'AMD',s:'Halvledere',d:'Designer prosessorer (CPU) og grafikkbrikker (GPU). Konkurrent til Intel og NVIDIA.'},
+  {t:'INTC',n:'Intel',s:'Halvledere',d:'En av verdens største produsenter av prosessorer for PC og servere.'},
+  {t:'DIS',n:'Disney',s:'Underholdning',d:'Eier filmstudioer (Marvel, Pixar, Lucasfilm), Disney+, ESPN og fornøyelsesparker globalt.'},
+  {t:'V',n:'Visa',s:'Finans',d:'Globalt betalingsnettverk som behandler kortbetalinger mellom forbrukere, banker og handelssteder.'},
+  {t:'MA',n:'Mastercard',s:'Finans',d:'Globalt betalingsnettverk – Visas hovedkonkurrent.'},
+  {t:'JPM',n:'JPMorgan Chase',s:'Bank',d:'En av USAs største banker. Tilbyr investeringsbank, formuesforvaltning og forbrukerbank-tjenester.'},
+  {t:'KO',n:'Coca-Cola',s:'Forbruk',d:'Verdens største drikkevareselskap. Eier Coca-Cola, Sprite, Fanta, Powerade og hundrevis av andre merker.'},
+  // Norwegian (Oslo Børs – use .OL suffix on Yahoo)
+  {t:'EQNR.OL',n:'Equinor',s:'Energi',d:'Norsk olje- og gasselskap, tidligere Statoil. Investerer i fornybar energi som havvind.'},
+  {t:'DNB.OL',n:'DNB',s:'Bank',d:'Norges største finanskonsern. Tilbyr bank-, forsikrings- og investeringstjenester.'},
+  {t:'TEL.OL',n:'Telenor',s:'Telekom',d:'Nordisk og asiatisk telekomoperatør med hovedkontor i Norge.'},
+  {t:'YAR.OL',n:'Yara International',s:'Industri',d:'Verdens største produsent av mineralgjødsel.'},
+  {t:'NHY.OL',n:'Norsk Hydro',s:'Industri',d:'Globalt aluminium- og fornybar energi-selskap.'},
+  {t:'MOWI.OL',n:'Mowi',s:'Sjømat',d:'Verdens største oppdretter av atlanterhavslaks.'},
+  {t:'SALM.OL',n:'SalMar',s:'Sjømat',d:'Norsk lakseoppdretter, en av de største globalt.'},
+  {t:'AKERBP.OL',n:'Aker BP',s:'Energi',d:'Norsk olje- og gasselskap som opererer på norsk sokkel.'},
+  {t:'KOG.OL',n:'Kongsberg Gruppen',s:'Forsvar/Industri',d:'Norsk industri- og forsvarskonsern. Leverer maritime systemer, romteknologi og forsvarssystemer.'},
+  {t:'STB.OL',n:'Storebrand',s:'Finans/Forsikring',d:'Norsk finans- og pensjonskonsern.'},
+];
+
+// ── Helpers ──
+function today(){return new Date().toISOString().split('T')[0];}
+function curMo(){return today().slice(0,7);}
+function moKey(d){return d.slice(0,7);}
+function fmt(n){
+  const c=CURRENCIES[CUR]||CURRENCIES.NOK;
+  const num=Math.round(n).toLocaleString(c.locale);
+  return c.pos==='before'?c.sym+c.sep+num:num+c.sep+c.sym;
+}
+function curSym(){return (CURRENCIES[CUR]||CURRENCIES.NOK).sym;}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+// ── Init ──
+document.getElementById('hdr-date').textContent=new Date().toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('i-date').value=today();
+document.getElementById('i-date').max=today();
+
+// Build category grid
+const cg=document.getElementById('cat-grid');
+Object.entries(CATS).forEach(([k,c])=>{
+  const b=document.createElement('button');
+  b.className='cb'+(k==='food'?' on':'');
+  b.dataset.cat=k;
+  b.innerHTML=`<span class="cb-ico">${c.i}</span><span>${c.l.split(' ')[0]}</span>`;
+  b.onclick=()=>{
+    document.querySelectorAll('.cb').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+    b.classList.add('on');b.setAttribute('aria-pressed','true');
+  };
+  cg.appendChild(b);
+});
+
+// Seed sample data
+if(!EX.length){
+  const m=today().slice(0,8);
+  const pm=new Date();pm.setMonth(pm.getMonth()-1);
+  const p=pm.toISOString().slice(0,8);
+  const p2=new Date();p2.setMonth(p2.getMonth()-2);
+  const p2s=p2.toISOString().slice(0,8);
+  EX=[
+    {id:1,name:'Rema 1000',amount:487,cat:'food',date:m+'05'},
+    {id:2,name:'Ruter månedskort',amount:845,cat:'transport',date:m+'01'},
+    {id:3,name:'Netflix',amount:149,cat:'subscriptions',date:m+'02'},
+    {id:4,name:'Husleie',amount:12500,cat:'housing',date:m+'01'},
+    {id:5,name:'Kiwi',amount:312,cat:'food',date:m+'09'},
+    {id:6,name:'H&M',amount:695,cat:'clothing',date:m+'03'},
+    {id:7,name:'Meny',amount:523,cat:'food',date:p+'10'},
+    {id:8,name:'Husleie',amount:12500,cat:'housing',date:p+'01'},
+    {id:9,name:'Spotify',amount:109,cat:'subscriptions',date:p+'02'},
+    {id:10,name:'Treningssenter',amount:399,cat:'health',date:p+'05'},
+    {id:11,name:'Husleie',amount:12500,cat:'housing',date:p2s+'01'},
+    {id:12,name:'Dagligvarer',amount:641,cat:'food',date:p2s+'08'},
+    {id:13,name:'Buss',amount:845,cat:'transport',date:p2s+'01'},
+  ];
+  save(EX);
+}
+
+// ── Tab switching ──
+let TAB='ov';
+const TAB_TITLES={ov:'Oversikt',add:'Legg til',hi:'Historikk',sa:'Sparing'};
+const HERO_HIDDEN_TABS=new Set(['sa']);
+let SA_VIEW='savings';  // 'savings' or 'invest'
+function go(t){
+  if(TAB===t)return;
+  // If leaving add tab while editing, cancel edit
+  if(TAB==='add' && t!=='add' && EDIT_ID){
+    cancelEdit();
+  }
+  TAB=t;
+  ['ov','add','hi','sa'].forEach(n=>{
+    const sec=document.getElementById('s-'+n);
+    if(sec) sec.classList.toggle('on',n===t);
+  });
+  // Nav indicators
+  ['ov','hi','sa'].forEach(n=>{
+    const btn=document.getElementById('nb-'+n);
+    if(btn) btn.classList.toggle('on',n===t);
+  });
+  // Update header title
+  const headerTitle=t==='sa'?(SA_VIEW==='invest'?'Investeringer':'Sparing'):TAB_TITLES[t];
+  document.querySelector('.app-name').textContent=headerTitle||'Utgifter';
+  // Hide hero on tabs that don't deal with monthly spending
+  const hero=document.getElementById('hero');
+  if(hero) hero.style.display=HERO_HIDDEN_TABS.has(t)?'none':'';
+  document.getElementById('scroll').scrollTo({top:0,behavior:'instant'});
+  renderAll();
+}
+
+function setSaView(v){
+  SA_VIEW=v;
+  document.querySelectorAll('.sa-toggle .sa-tg').forEach(b=>{
+    b.classList.toggle('on',b.dataset.v===v);
+  });
+  document.getElementById('sa-pane-savings').style.display=v==='savings'?'':'none';
+  document.getElementById('sa-pane-invest').style.display=v==='invest'?'':'none';
+  document.querySelector('.app-name').textContent=v==='invest'?'Investeringer':'Sparing';
+  if(v==='invest')renderInvestments();
+  else renderSavings();
+}
+
+// Helpers used by header / category cards
+function goSearch(){
+  go('hi');
+  setTimeout(()=>{
+    const el=document.getElementById('i-search');
+    if(el)el.focus();
+  },100);
+}
+function filterAndShow(cat){
+  HF=cat;
+  go('hi');
+}
+
+// ── Modal ──
+function modal(opts){
+  const bg=document.getElementById('modal-bg');
+  document.getElementById('modal-title').textContent=opts.title||'';
+  document.getElementById('modal-body').textContent=opts.body||'';
+  const ft=document.getElementById('modal-footer');
+  ft.innerHTML='';
+  (opts.buttons||[]).forEach(b=>{
+    const el=document.createElement('button');
+    el.className='mb'+(b.style?' '+b.style:'');
+    el.textContent=b.label;
+    el.onclick=()=>{closeModal();if(b.action)b.action();};
+    ft.appendChild(el);
+  });
+  bg.classList.add('on');
+}
+function closeModal(){
+  document.getElementById('modal-bg').classList.remove('on');
+  // Reset any extra classes added during specific modal types
+  document.getElementById('modal-body').classList.remove('modal-bd-scroll');
+}
+
+// ── Search & edit state ──
+let SEARCH='';
+let EDIT_ID=null;
+function setSearch(v){
+  SEARCH=v.trim().toLowerCase();
+  document.getElementById('search-clr').classList.toggle('on',!!SEARCH);
+  renderHistory();
+}
+function clearSearch(){
+  document.getElementById('i-search').value='';
+  setSearch('');
+}
+
+// ── Render hero ──
+function renderHero(){
+  const mo=EX.filter(e=>moKey(e.date)===curMo()).reduce((s,e)=>s+e.amount,0);
+  const tot=EX.reduce((s,e)=>s+e.amount,0);
+  document.getElementById('h-val').textContent=Math.round(mo).toLocaleString((CURRENCIES[CUR]||CURRENCIES.NOK).locale);
+  document.getElementById('h-cur').textContent=curSym();
+  document.getElementById('h-tot').textContent=fmt(tot);
+  document.getElementById('cur-lbl').textContent=curSym();
+}
+
+// ── Render overview ──
+function renderOverview(){
+  // Category totals
+  const totals={};
+  EX.forEach(e=>{totals[e.cat]=(totals[e.cat]||0)+e.amount;});
+  const sorted=Object.entries(totals).sort((a,b)=>b[1]-a[1]);
+  const max=sorted[0]?.[1]||1;
+  const cr=document.getElementById('cat-rows');
+  if(!sorted.length){
+    cr.innerHTML='<div class="empty">Ingen utgifter ennå</div>';
+  }else{
+    // Count expenses per category for "X transactions"-line
+    const counts={};
+    EX.forEach(e=>{counts[e.cat]=(counts[e.cat]||0)+1;});
+    const totalAll=sorted.reduce((s,[,a])=>s+a,0);
+    cr.innerHTML=sorted.map(([cat,amt],i)=>{
+      const c=CATS[cat]||CATS.other;
+      const pct=Math.round(amt/totalAll*100);
+      const featured=i===0?' featured':'';
+      const cnt=counts[cat]||0;
+      return`<button type="button" class="cat-card${featured}" onclick="filterAndShow('${cat}')">
+        <div class="cat-card-top">
+          <div class="cat-card-ico" style="background:${i===0?'#fff':c.c+'22'}">${c.i}</div>
+          <span class="cat-card-pct">${pct}%</span>
+        </div>
+        <div class="cat-card-bot">
+          <div class="cat-card-nm">${c.l}</div>
+          <div class="cat-card-amt">${fmt(amt)}</div>
+          <div class="cat-card-cnt">${cnt} ${cnt===1?'utgift':'utgifter'}</div>
+        </div>
+      </button>`;
+    }).join('');
+  }
+
+  // Trend – jan to dec for the current year
+  const year=new Date().getFullYear();
+  const months=[];
+  const monthLabels=['J','F','M','A','M','J','J','A','S','O','N','D'];
+  for(let m=0;m<12;m++){
+    const key=`${year}-${String(m+1).padStart(2,'0')}`;
+    const tot=EX.filter(e=>moKey(e.date)===key).reduce((s,e)=>s+e.amount,0);
+    months.push({key,lbl:monthLabels[m],tot});
+  }
+  const maxM=Math.max(...months.map(m=>m.tot),1);
+  document.getElementById('t-bars').innerHTML=months.map(m=>{
+    const h=Math.max(Math.round(m.tot/maxM*60),m.tot>0?5:2);
+    const isSel=m.key===SEL_MONTH;
+    const isCur=m.key===curMo();
+    const empty=m.tot===0?' empty':'';
+    return`<button type="button" class="t-col${isSel?' sel':''}${empty}" onclick="selectMonth('${m.key}')" aria-label="${m.lbl}">
+      <div class="t-bar ${isCur?'cur':'old'}" style="height:${h}px"></div>
+      <div class="t-lbl">${m.lbl}</div>
+    </button>`;
+  }).join('');
+
+  // Update header with year
+  const trendHd=document.getElementById('trend-hd');
+  if(trendHd) trendHd.textContent=year;
+
+  // Render month detail
+  renderMonthDetail();
+}
+
+// ── Month detail (clickable bars) ──
+let SEL_MONTH=curMo();  // default: current month
+
+function selectMonth(key){
+  SEL_MONTH=key;
+  renderOverview();
+  // Scroll to detail card after a brief delay so DOM is updated
+  setTimeout(()=>{
+    const md=document.getElementById('month-detail');
+    if(md && md.classList.contains('on')){
+      md.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+  },50);
+}
+
+function navMonth(delta){
+  const [y,m]=SEL_MONTH.split('-').map(Number);
+  const d=new Date(y,m-1+delta,1);
+  // Don't allow navigating to future months
+  const now=new Date();now.setDate(1);
+  if(d>now)return;
+  SEL_MONTH=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+  renderOverview();
+}
+
+function renderMonthDetail(){
+  const md=document.getElementById('month-detail');
+  if(!md)return;
+  if(!SEL_MONTH){md.classList.remove('on');return;}
+  md.classList.add('on');
+
+  // Title – capitalize first letter
+  const [y,m]=SEL_MONTH.split('-').map(Number);
+  const dObj=new Date(y,m-1,1);
+  const title=dObj.toLocaleDateString('nb-NO',{month:'long',year:'numeric'});
+  document.getElementById('md-title').textContent=title.charAt(0).toUpperCase()+title.slice(1);
+
+  // Disable next button if at current month
+  document.getElementById('md-next').disabled=SEL_MONTH>=curMo();
+
+  // Filter expenses for this month
+  const list=EX.filter(e=>moKey(e.date)===SEL_MONTH).sort((a,b)=>b.date.localeCompare(a.date));
+  const total=list.reduce((s,e)=>s+e.amount,0);
+  document.getElementById('md-total').textContent=fmt(total);
+
+  const listEl=document.getElementById('md-list');
+  if(!list.length){
+    listEl.innerHTML='<div class="md-empty">Ingen utgifter denne måneden</div>';
+    return;
+  }
+  listEl.innerHTML=list.map(e=>{
+    const c=CATS[e.cat]||CATS.other;
+    const d=new Date(e.date+'T12:00:00');
+    const dl=d.toLocaleDateString('nb-NO',{day:'numeric',month:'short'});
+    return`<div class="md-row">
+      <div class="md-ico">${c.i}</div>
+      <div class="md-info">
+        <div class="md-nm">${esc(e.name)}</div>
+        <div class="md-mt">${c.l} · ${dl}</div>
+      </div>
+      <div class="md-amt">${fmt(e.amount)}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── Savings: render list ──
+function renderSavings(){
+  const list=document.getElementById('sa-list');
+  if(!list)return;
+
+  // Total saved across all goals
+  const tot=SA.reduce((s,g)=>s+g.current,0);
+  const totGoal=SA.reduce((s,g)=>s+g.goal,0);
+  document.getElementById('sa-tot').textContent=Math.round(tot).toLocaleString((CURRENCIES[CUR]||CURRENCIES.NOK).locale);
+  document.getElementById('sa-cur').textContent=curSym();
+  const sub=document.getElementById('sa-sub');
+  if(!SA.length){
+    sub.textContent='Ingen mål ennå';
+  }else{
+    const pct=totGoal>0?Math.round(tot/totGoal*100):0;
+    sub.textContent=`${SA.length} ${SA.length===1?'mål':'mål'} · ${pct}% av ${fmt(totGoal)}`;
+  }
+
+  if(!SA.length){
+    list.innerHTML=`<div class="sa-empty">
+      <b>Sett ditt første sparemål</b>
+      Trykk på «Nytt sparemål» for å komme i gang.<br>
+      Ferie, ny bil, oppussing – det er opp til deg.
+    </div>`;
+    return;
+  }
+
+  // Sort: not-done first (by % desc), then done at the end
+  const sorted=[...SA].sort((a,b)=>{
+    const aDone=a.current>=a.goal, bDone=b.current>=b.goal;
+    if(aDone!==bDone)return aDone?1:-1;
+    return (b.current/b.goal)-(a.current/a.goal);
+  });
+
+  list.innerHTML=`<div class="sa-grid">`+sorted.map(g=>{
+    const pct=g.goal>0?Math.min(100,Math.round(g.current/g.goal*100)):0;
+    const done=g.current>=g.goal;
+    return`<button type="button" class="sa-card${done?' done':''}" onclick="openSavingsDetail(${g.id})">
+      <div class="sa-card-top">
+        <div class="sa-card-ico">${g.emoji||'🎯'}</div>
+        <span class="sa-card-pct">${pct}%</span>
+      </div>
+      <div class="sa-card-mid">
+        <div class="sa-card-nm">${esc(g.name)}</div>
+        <div class="sa-card-amt">${fmt(g.current)}</div>
+        <div class="sa-card-goal">av ${fmt(g.goal)}</div>
+      </div>
+      <div class="sa-card-bar"><div class="sa-card-fill" style="width:${pct}%"></div></div>
+    </button>`;
+  }).join('')+`</div>`;
+}
+
+// ── Savings: open form for new/edit goal ──
+function openSavingsForm(editId){
+  SA_EDIT_ID=editId||null;
+  const existing=editId?SA.find(g=>g.id===editId):null;
+  SA_EMOJI=existing?existing.emoji:'🎯';
+
+  const bg=document.getElementById('modal-bg');
+  document.getElementById('modal-title').textContent=existing?'Rediger sparemål':'Nytt sparemål';
+  document.getElementById('modal-body').textContent='';
+
+  // Build the form inside modal-body
+  const body=document.getElementById('modal-body');
+  body.innerHTML=`
+    <div class="sa-form">
+      <div>
+        <label class="fl" for="sa-name">Navn</label>
+        <input id="sa-name" class="fi" type="text" placeholder="f.eks. Sommerferie" maxlength="40" autocomplete="off"/>
+      </div>
+      <div>
+        <label class="fl" for="sa-goal">Målbeløp (${curSym()})</label>
+        <input id="sa-goal" class="fi" type="number" placeholder="0" min="1" step="1" inputmode="decimal"/>
+      </div>
+      <div>
+        <label class="fl" for="sa-current">Spart hittil (${curSym()})</label>
+        <input id="sa-current" class="fi" type="number" placeholder="0" min="0" step="1" inputmode="decimal"/>
+      </div>
+      <div>
+        <label class="fl">Velg ikon</label>
+        <div class="sa-emoji-grid" id="sa-emoji-grid"></div>
+      </div>
+    </div>`;
+
+  // Pre-fill if editing
+  if(existing){
+    document.getElementById('sa-name').value=existing.name;
+    document.getElementById('sa-goal').value=existing.goal;
+    document.getElementById('sa-current').value=existing.current;
+  }
+
+  // Build emoji grid
+  const grid=document.getElementById('sa-emoji-grid');
+  grid.innerHTML='';
+  SA_EMOJIS.forEach(em=>{
+    const b=document.createElement('button');
+    b.className='sa-emoji'+(em===SA_EMOJI?' on':'');
+    b.type='button';
+    b.textContent=em;
+    b.onclick=()=>{
+      SA_EMOJI=em;
+      grid.querySelectorAll('.sa-emoji').forEach(x=>x.classList.toggle('on',x.textContent===em));
+    };
+    grid.appendChild(b);
+  });
+
+  // Footer buttons
+  const ft=document.getElementById('modal-footer');
+  ft.innerHTML='';
+  const buttons=[];
+  if(existing){
+    buttons.push({label:'Slett',style:'danger',action:()=>deleteSaving(existing.id)});
+  }
+  buttons.push({label:'Avbryt',action:()=>{}});
+  buttons.push({label:existing?'Lagre':'Opprett',style:'primary',action:saveSaving});
+
+  buttons.forEach(b=>{
+    const el=document.createElement('button');
+    el.className='mb'+(b.style?' '+b.style:'');
+    el.textContent=b.label;
+    el.onclick=()=>{
+      if(b.label==='Opprett'||b.label==='Lagre'){
+        // Don't close — let saveSaving handle it (it validates)
+        b.action();
+      }else{
+        closeModal();
+        if(b.action)b.action();
+      }
+    };
+    ft.appendChild(el);
+  });
+
+  bg.classList.add('on');
+  setTimeout(()=>document.getElementById('sa-name').focus(),100);
+}
+
+function saveSaving(){
+  const name=document.getElementById('sa-name').value.trim();
+  const goal=parseFloat(document.getElementById('sa-goal').value);
+  const current=parseFloat(document.getElementById('sa-current').value)||0;
+
+  if(!name){document.getElementById('sa-name').classList.add('err');setTimeout(()=>document.getElementById('sa-name').classList.remove('err'),500);return;}
+  if(!goal||goal<=0){document.getElementById('sa-goal').classList.add('err');setTimeout(()=>document.getElementById('sa-goal').classList.remove('err'),500);return;}
+  if(current<0){document.getElementById('sa-current').classList.add('err');setTimeout(()=>document.getElementById('sa-current').classList.remove('err'),500);return;}
+
+  if(SA_EDIT_ID){
+    const idx=SA.findIndex(g=>g.id===SA_EDIT_ID);
+    if(idx>=0){
+      SA[idx]={...SA[idx],name:name.slice(0,40),goal:Math.round(goal),current:Math.round(current),emoji:SA_EMOJI};
+    }
+    toast('Sparemål oppdatert ✓','ok');
+  }else{
+    SA.unshift({id:Date.now(),name:name.slice(0,40),goal:Math.round(goal),current:Math.round(current),emoji:SA_EMOJI,created:today()});
+    toast('Sparemål opprettet ✓','ok');
+  }
+  saveSavings(SA);
+  SA_EDIT_ID=null;
+  closeModal();
+  renderSavings();
+}
+
+// ── Savings: detail view (deposit/withdraw) ──
+function openSavingsDetail(id){
+  const g=SA.find(x=>x.id===id);
+  if(!g)return;
+  const pct=g.goal>0?Math.min(100,Math.round(g.current/g.goal*100)):0;
+  const remaining=Math.max(0,g.goal-g.current);
+  const done=g.current>=g.goal;
+
+  const bg=document.getElementById('modal-bg');
+  document.getElementById('modal-title').textContent=`${g.emoji} ${g.name}`;
+  const body=document.getElementById('modal-body');
+  body.innerHTML=`
+    <div class="sa-detail-progress">
+      <div class="sa-detail-progress-l">
+        <span><b>${fmt(g.current)}</b> av ${fmt(g.goal)}</span>
+        <span>${pct}%</span>
+      </div>
+      <div class="sa-detail-progress-bar"><div class="sa-detail-progress-fill" style="width:${pct}%"></div></div>
+      <div class="sa-detail-progress-l" style="margin-top:8px">
+        ${done?'<span style="color:var(--ac2);font-weight:700">🎉 Mål nådd!</span>':`<span>Mangler: <b>${fmt(remaining)}</b></span>`}
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <label class="fl" for="sa-amt">Beløp (${curSym()})</label>
+      <input id="sa-amt" class="fi" type="number" placeholder="0" min="1" step="1" inputmode="decimal" autofocus/>
+    </div>`;
+
+  const ft=document.getElementById('modal-footer');
+  ft.innerHTML='';
+  const buttons=[
+    {label:'Rediger',action:()=>{closeModal();setTimeout(()=>openSavingsForm(id),100);}},
+    {label:'– Ta ut',action:()=>adjustSaving(id,-1)},
+    {label:'+ Sett inn',style:'primary',action:()=>adjustSaving(id,+1)}
+  ];
+  buttons.forEach(b=>{
+    const el=document.createElement('button');
+    el.className='mb'+(b.style?' '+b.style:'');
+    el.textContent=b.label;
+    el.onclick=b.action;
+    ft.appendChild(el);
+  });
+  bg.classList.add('on');
+}
+
+function adjustSaving(id,sign){
+  const inp=document.getElementById('sa-amt');
+  const amt=parseFloat(inp.value);
+  if(!amt||amt<=0){inp.classList.add('err');setTimeout(()=>inp.classList.remove('err'),500);return;}
+  const g=SA.find(x=>x.id===id);
+  if(!g)return;
+  const change=sign*Math.round(amt);
+  const newCurrent=Math.max(0,g.current+change);
+  g.current=newCurrent;
+  saveSavings(SA);
+  closeModal();
+  renderSavings();
+  if(sign>0 && newCurrent>=g.goal){
+    toast(`🎉 ${g.name} – mål nådd!`,'ok');
+  }else{
+    toast(sign>0?`+${fmt(amt)} satt inn`:`-${fmt(amt)} tatt ut`,'ok');
+  }
+}
+
+function deleteSaving(id){
+  const g=SA.find(x=>x.id===id);
+  if(!g)return;
+  closeModal();
+  setTimeout(()=>{
+    modal({
+      title:`Slette «${g.name}»?`,
+      body:'Sparemålet og fremgangen blir fjernet. Dette kan ikke angres.',
+      buttons:[
+        {label:'Avbryt',action:()=>{}},
+        {label:'Slett',style:'danger',action:()=>{
+          SA=SA.filter(x=>x.id!==id);
+          saveSavings(SA);
+          renderSavings();
+          toast('Sparemål slettet','ok');
+        }}
+      ]
+    });
+  },100);
+}
+
+// ── Investments: live quote fetching ──
+// Yahoo Finance v8/chart endpoint usually works from real browsers (CORS-permissive).
+// If it fails (network, blocking, etc.) we gracefully fall back to manual values.
+async function fetchQuote(ticker){
+  const cached=QUOTE_CACHE[ticker];
+  // Cache for 5 minutes
+  if(cached && Date.now()-cached.fetchedAt < 5*60*1000)return cached;
+  try{
+    const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1d&range=2d`;
+    const r=await fetch(url);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const data=await r.json();
+    const result=data?.chart?.result?.[0];
+    if(!result)throw new Error('Ingen data');
+    const meta=result.meta;
+    const price=meta.regularMarketPrice ?? meta.previousClose;
+    const prev=meta.chartPreviousClose ?? meta.previousClose ?? price;
+    if(typeof price!=='number')throw new Error('Ugyldig pris');
+    const quote={
+      ticker,
+      price,
+      prev,
+      change:price-prev,
+      changePct:prev?((price-prev)/prev)*100:0,
+      currency:meta.currency||'USD',
+      exchange:meta.exchangeName||meta.fullExchangeName||'',
+      shortName:meta.shortName||'',
+      longName:meta.longName||meta.shortName||'',
+      fetchedAt:Date.now(),
+      ok:true
+    };
+    QUOTE_CACHE[ticker]=quote;
+    return quote;
+  }catch(e){
+    const failed={ticker,ok:false,error:e.message,fetchedAt:Date.now()};
+    QUOTE_CACHE[ticker]=failed;
+    return failed;
+  }
+}
+
+async function refreshAllInvestments(){
+  if(!INV.length){toast('Ingen investeringer å oppdatere','bad');return;}
+  // Throttle: don't allow more than once every 10 seconds
+  if(Date.now()-LAST_REFRESH < 10000){toast('Vent litt før neste oppdatering','bad');return;}
+  LAST_REFRESH=Date.now();
+  const btn=document.querySelector('.in-refresh');
+  if(btn)btn.classList.add('spinning');
+  // Clear cache to force fresh fetch
+  Object.keys(QUOTE_CACHE).forEach(k=>delete QUOTE_CACHE[k]);
+  await Promise.all(INV.map(i=>fetchQuote(i.ticker)));
+  if(btn)btn.classList.remove('spinning');
+  renderInvestments();
+  // Check if any failed
+  const failed=INV.filter(i=>QUOTE_CACHE[i.ticker] && !QUOTE_CACHE[i.ticker].ok).length;
+  if(failed===INV.length){
+    toast('Kunne ikke hente kurser','bad');
+  }else if(failed>0){
+    toast(`${INV.length-failed}/${INV.length} oppdatert`,'ok');
+  }else{
+    toast('Kurser oppdatert ✓','ok');
+  }
+}
+
+// ── Investments: render list ──
+function renderInvestments(){
+  const list=document.getElementById('in-list');
+  if(!list)return;
+
+  // Compute totals
+  let totVal=0, totCost=0, hasLive=false;
+  INV.forEach(i=>{
+    const q=QUOTE_CACHE[i.ticker];
+    const px=q?.ok?q.price:i.lastPrice||i.buyPrice;
+    if(q?.ok)hasLive=true;
+    totVal+=px*i.shares;
+    totCost+=i.buyPrice*i.shares;
+  });
+  const totPnl=totVal-totCost;
+  const totPct=totCost>0?(totPnl/totCost)*100:0;
+
+  // Snapshot today's portfolio value for the sparkline history
+  if(INV.length)snapshotPortfolio(totVal);
+
+  document.getElementById('in-tot').textContent=Math.round(totVal).toLocaleString((CURRENCIES[CUR]||CURRENCIES.NOK).locale);
+  document.getElementById('in-cur').textContent=curSym();
+  const sub=document.getElementById('in-sub');
+  if(!INV.length){
+    sub.textContent='Ingen investeringer ennå';
+  }else{
+    const sign=totPnl>=0?'+':'';
+    const liveTag=hasLive?'':' · manuelle priser';
+    sub.textContent=`${INV.length} ${INV.length===1?'beholdning':'beholdninger'} · ${sign}${fmt(Math.abs(totPnl))} (${sign}${totPct.toFixed(1)}%)${liveTag}`;
+  }
+
+  // Render index card (portfolio summary with sparkline)
+  renderIndexCard(totVal,totCost,totPnl,totPct);
+
+  if(!INV.length){
+    list.innerHTML=`<div class="sa-empty">
+      <b>Følg dine investeringer</b>
+      Trykk på «Ny investering» for å legge til selskaper du eier aksjer i.<br>
+      Du får live kurser, gevinst/tap og info om hvert selskap.
+    </div>`;
+    return;
+  }
+
+  // Helper to format share counts nicely
+  const fmtShares=n=>{
+    if(n>=10) return n.toFixed(2).replace(/\.?0+$/,'');
+    return n.toFixed(4).replace(/\.?0+$/,'');
+  };
+
+  // Render each holding
+  list.innerHTML=`<div class="in-list">`+INV.map(i=>{
+    const q=QUOTE_CACHE[i.ticker];
+    const live=q?.ok;
+    const px=live?q.price:(i.lastPrice||i.buyPrice);
+    const val=px*i.shares;
+    const cost=i.buyPrice*i.shares;
+    const pnl=val-cost;
+    const pnlPct=cost>0?(pnl/cost)*100:0;
+    const sign=pnl>=0?'+':'';
+    const dirClass=pnl>0?'up':(pnl<0?'dn':'zero');
+    const tickerShort=i.ticker.split('.')[0].slice(0,5);
+    const sharesStr=fmtShares(i.shares);
+    return`<button type="button" class="in-card" onclick="openInvestmentDetail('${i.id}')">
+      <div class="in-card-row">
+        <div class="in-card-ico">${tickerShort}</div>
+        <div class="in-card-info">
+          <div class="in-card-nm">${esc(i.name)}</div>
+          <div class="in-card-meta">${sharesStr} ${i.shares===1?'aksje':'aksjer'} · ${live?'kurs':'sist'} ${px.toFixed(2)}</div>
+        </div>
+        <div class="in-card-r">
+          <div class="in-card-val">${fmt(val)}</div>
+          <div class="in-card-chg ${dirClass}">${sign}${fmt(Math.abs(pnl))} (${sign}${pnlPct.toFixed(1)}%)</div>
+        </div>
+      </div>
+    </button>`;
+  }).join('')+`</div>`;
+}
+
+// ── Investments: index card with sparkline ──
+function renderIndexCard(totVal,totCost,totPnl,totPct){
+  const card=document.getElementById('in-index-card');
+  if(!card)return;
+  if(!INV.length){
+    card.innerHTML='';
+    return;
+  }
+
+  // Build sparkline data: portfolio value over time
+  // Use INV_HISTORY (last 30 days at most), fall back to "today only" if no history
+  const recent=INV_HISTORY.slice(-30);
+  let sparkline='';
+  if(recent.length>=2){
+    sparkline=buildSparkline(recent.map(p=>p.value));
+  }
+
+  // Day change: compare today's value to yesterday's snapshot
+  let dayPnl=0, dayPct=0, hasDayChg=false;
+  if(recent.length>=2){
+    const prev=recent[recent.length-2].value;
+    if(prev>0){
+      dayPnl=totVal-prev;
+      dayPct=(dayPnl/prev)*100;
+      hasDayChg=true;
+    }
+  }
+
+  const sign=totPnl>=0?'+':'';
+  const dirClass=totPnl>0?'up':(totPnl<0?'dn':'zero');
+  const daySign=dayPnl>=0?'+':'';
+  const dayClass=dayPnl>0?'up':(dayPnl<0?'dn':'zero');
+
+  card.innerHTML=`
+    <div class="in-index">
+      <div class="in-index-row">
+        <div class="in-index-l">
+          <div class="in-index-lbl">Min indeks</div>
+          <div class="in-index-val"><span class="cur">${curSym()}</span>${Math.round(totVal).toLocaleString((CURRENCIES[CUR]||CURRENCIES.NOK).locale)}</div>
+          <div class="in-index-chg ${dirClass}">
+            ${sign}${fmt(Math.abs(totPnl))}
+            <span class="in-index-chg-pct">(${sign}${totPct.toFixed(2)}%)</span>
+          </div>
+        </div>
+        <div class="in-index-r">
+          ${sparkline||'<div style="width:96px;height:46px;display:flex;align-items:center;justify-content:center;color:var(--td);font-size:10px;text-align:center">Mer data<br>kommer</div>'}
+        </div>
+      </div>
+      <div class="in-index-stats">
+        <div class="in-index-stat">
+          <span class="in-index-stat-l">Kostpris</span>
+          <span class="in-index-stat-v">${fmt(totCost)}</span>
+        </div>
+        <div class="in-index-stat">
+          <span class="in-index-stat-l">${hasDayChg?'I dag':'Antall'}</span>
+          <span class="in-index-stat-v ${hasDayChg?dayClass:''}">${hasDayChg?(daySign+fmt(Math.abs(dayPnl))):INV.length}</span>
+        </div>
+        <div class="in-index-stat">
+          <span class="in-index-stat-l">Best</span>
+          <span class="in-index-stat-v">${bestPerformer()}</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+// Find the best-performing holding (highest % gain)
+function bestPerformer(){
+  if(!INV.length)return '–';
+  let best=null, bestPct=-Infinity;
+  INV.forEach(i=>{
+    const q=QUOTE_CACHE[i.ticker];
+    const px=q?.ok?q.price:(i.lastPrice||i.buyPrice);
+    const cost=i.buyPrice*i.shares;
+    const val=px*i.shares;
+    const pct=cost>0?((val-cost)/cost)*100:0;
+    if(pct>bestPct){bestPct=pct;best=i;}
+  });
+  if(!best)return '–';
+  return best.ticker.split('.')[0];
+}
+
+// Build SVG sparkline from a series of values
+function buildSparkline(values){
+  if(!values||values.length<2)return '';
+  const w=96, h=46, pad=3;
+  const min=Math.min(...values);
+  const max=Math.max(...values);
+  const range=max-min||1;
+  const step=(w-pad*2)/(values.length-1);
+  const points=values.map((v,i)=>{
+    const x=pad+i*step;
+    const y=pad+(h-pad*2)*(1-(v-min)/range);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const linePath='M'+points.join(' L');
+  const last=values[values.length-1], first=values[0];
+  const up=last>=first;
+  const color=up?'#5de6b8':'#f47070';
+  // Build area fill path: line + closing to bottom
+  const areaPath=linePath+` L${(pad+(values.length-1)*step).toFixed(1)},${h-pad} L${pad},${h-pad} Z`;
+  return `<svg class="in-index-spark" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="spark-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${color}" stop-opacity=".35"/>
+        <stop offset="1" stop-color="${color}" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="${areaPath}" fill="url(#spark-grad)" stroke="none"/>
+    <path d="${linePath}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${(pad+(values.length-1)*step).toFixed(1)}" cy="${(pad+(h-pad*2)*(1-(last-min)/range)).toFixed(1)}" r="2.5" fill="${color}"/>
+  </svg>`;
+}
+
+// ── Investments: open form ──
+function openInvestmentForm(editId){
+  INV_EDIT_ID=editId||null;
+  const existing=editId?INV.find(i=>i.id===editId):null;
+
+  const bg=document.getElementById('modal-bg');
+  document.getElementById('modal-title').textContent=existing?'Rediger investering':'Ny investering';
+  const body=document.getElementById('modal-body');
+  body.classList.add('modal-bd-scroll');
+  body.innerHTML=`
+    <div class="sa-form">
+      <div class="in-ticker-row">
+        <label class="fl" for="in-ticker">Ticker / symbol</label>
+        <input id="in-ticker" class="fi" type="text" placeholder="f.eks. AAPL, EQNR.OL" maxlength="20" autocomplete="off" autocorrect="off" spellcheck="false" oninput="onTickerInput(this.value);onTickerChange()" onblur="onTickerChange()" autocapitalize="characters" style="text-transform:uppercase"/>
+        <div class="in-suggest" id="in-suggest"></div>
+      </div>
+      <div>
+        <label class="fl" for="in-name">Selskapsnavn</label>
+        <input id="in-name" class="fi" type="text" placeholder="f.eks. Apple Inc." maxlength="60" autocomplete="off"/>
+      </div>
+      <div>
+        <label class="fl" for="in-sector">Sektor (valgfritt)</label>
+        <input id="in-sector" class="fi" type="text" placeholder="f.eks. Teknologi" maxlength="40" autocomplete="off"/>
+      </div>
+      <div>
+        <label class="fl" for="in-amount">Beløp investert (${curSym()})</label>
+        <input id="in-amount" class="fi" type="number" placeholder="0" min="0" step="any" inputmode="decimal" oninput="updateSharesPreview()"/>
+      </div>
+      <div>
+        <label class="fl" for="in-buy">Kurs ved kjøp</label>
+        <input id="in-buy" class="fi" type="number" placeholder="0" min="0" step="any" inputmode="decimal" oninput="updateSharesPreview()"/>
+        <div class="fi-hint" id="in-price-hint">
+          <span></span>
+          <a id="in-fetch-price" onclick="fetchAndFillPrice()" style="display:none">Hent live kurs</a>
+        </div>
+      </div>
+      <div class="shares-preview empty" id="in-shares-preview">
+        Fyll inn beløp og kurs for å se antall aksjer
+      </div>
+    </div>`;
+
+  if(existing){
+    document.getElementById('in-ticker').value=existing.ticker;
+    document.getElementById('in-name').value=existing.name;
+    document.getElementById('in-sector').value=existing.sector||'';
+    document.getElementById('in-amount').value=Math.round(existing.shares*existing.buyPrice*100)/100;
+    document.getElementById('in-buy').value=existing.buyPrice;
+    setTimeout(updateSharesPreview,50);
+    setTimeout(()=>onTickerChange(),100);
+  }
+
+  const ft=document.getElementById('modal-footer');
+  ft.innerHTML='';
+  const buttons=[];
+  if(existing){
+    buttons.push({label:'Slett',style:'danger',action:()=>deleteInvestment(existing.id)});
+  }
+  buttons.push({label:'Avbryt',action:()=>{}});
+  buttons.push({label:existing?'Lagre':'Legg til',style:'primary',action:saveInvestment});
+  buttons.forEach(b=>{
+    const el=document.createElement('button');
+    el.className='mb'+(b.style?' '+b.style:'');
+    el.textContent=b.label;
+    el.onclick=()=>{
+      if(b.label==='Legg til'||b.label==='Lagre'){
+        b.action();
+      }else{
+        closeModal();
+        if(b.action)b.action();
+      }
+    };
+    ft.appendChild(el);
+  });
+
+  bg.classList.add('on');
+  setTimeout(()=>document.getElementById('in-ticker').focus(),100);
+}
+
+// Update the live shares preview based on amount + price
+function updateSharesPreview(){
+  const preview=document.getElementById('in-shares-preview');
+  if(!preview)return;
+  const parseNum=s=>parseFloat(String(s||'').replace(',','.').trim());
+  const amt=parseNum(document.getElementById('in-amount')?.value);
+  const price=parseNum(document.getElementById('in-buy')?.value);
+  if(!amt||!price||amt<=0||price<=0||isNaN(amt)||isNaN(price)){
+    preview.classList.add('empty');
+    preview.innerHTML='Fyll inn beløp og kurs for å se antall aksjer';
+    return;
+  }
+  const shares=amt/price;
+  preview.classList.remove('empty');
+  // Show with 2-4 decimals, trim trailing zeros
+  let sharesStr;
+  if(shares>=10) sharesStr=shares.toFixed(2);
+  else sharesStr=shares.toFixed(4).replace(/\.?0+$/,'');
+  preview.innerHTML=`<span class="shares-preview-l">Du får</span><span class="shares-preview-v">${sharesStr} ${shares===1?'aksje':'aksjer'}</span>`;
+}
+
+// When ticker changes, fetch live price in background and offer "Use it" button
+async function onTickerChange(){
+  const tickerEl=document.getElementById('in-ticker');
+  if(!tickerEl)return;
+  const ticker=tickerEl.value.trim().toUpperCase();
+  const hint=document.getElementById('in-price-hint');
+  const fetchBtn=document.getElementById('in-fetch-price');
+  if(!hint||!fetchBtn)return;
+  if(!ticker||ticker.length<1){
+    hint.querySelector('span').textContent='';
+    fetchBtn.style.display='none';
+    return;
+  }
+  // If we already have a cached quote, show it immediately
+  const cached=QUOTE_CACHE[ticker];
+  if(cached?.ok){
+    hint.querySelector('span').innerHTML=`Live kurs: <b>${cached.price.toFixed(2)} ${cached.currency||''}</b>`;
+    fetchBtn.style.display='';
+    fetchBtn.textContent='Bruk kurs';
+    return;
+  }
+  // Otherwise fetch in background
+  hint.querySelector('span').innerHTML='<span class="loading">Henter live kurs…</span>';
+  fetchBtn.style.display='none';
+  const q=await fetchQuote(ticker);
+  // Make sure user is still on this ticker
+  const currentTicker=document.getElementById('in-ticker')?.value.trim().toUpperCase();
+  if(currentTicker!==ticker)return;
+  if(q.ok){
+    hint.querySelector('span').innerHTML=`Live kurs: <b>${q.price.toFixed(2)} ${q.currency||''}</b>`;
+    fetchBtn.style.display='';
+    fetchBtn.textContent='Bruk kurs';
+  }else{
+    hint.querySelector('span').innerHTML='<span style="color:var(--td)">Live kurs ikke tilgjengelig</span>';
+    fetchBtn.style.display='none';
+  }
+}
+
+function fetchAndFillPrice(){
+  const tickerEl=document.getElementById('in-ticker');
+  if(!tickerEl)return;
+  const ticker=tickerEl.value.trim().toUpperCase();
+  const q=QUOTE_CACHE[ticker];
+  if(!q?.ok)return;
+  const buyEl=document.getElementById('in-buy');
+  buyEl.value=q.price.toFixed(2);
+  updateSharesPreview();
+}
+
+function onTickerInput(val){
+  const v=val.trim().toUpperCase();
+  const sug=document.getElementById('in-suggest');
+  if(v.length<1){sug.classList.remove('on');return;}
+  const matches=POPULAR_TICKERS.filter(p=>
+    p.t.includes(v)||p.n.toUpperCase().includes(v)
+  ).slice(0,8);
+  if(!matches.length){sug.classList.remove('on');return;}
+  sug.innerHTML=matches.map(p=>`
+    <div class="in-suggest-row" onclick="pickTicker('${p.t}')">
+      <span class="in-suggest-tk">${p.t}</span>
+      <span class="in-suggest-nm">${esc(p.n)}</span>
+    </div>`).join('');
+  sug.classList.add('on');
+}
+
+function pickTicker(t){
+  const p=POPULAR_TICKERS.find(x=>x.t===t);
+  if(!p)return;
+  document.getElementById('in-ticker').value=p.t;
+  document.getElementById('in-name').value=p.n;
+  if(!document.getElementById('in-sector').value){
+    document.getElementById('in-sector').value=p.s;
+  }
+  document.getElementById('in-suggest').classList.remove('on');
+  document.getElementById('in-amount').focus();
+  // Try to fetch live price for the picked ticker
+  onTickerChange();
+}
+
+async function saveInvestment(){
+  const tickerEl=document.getElementById('in-ticker');
+  const nameEl=document.getElementById('in-name');
+  const amountEl=document.getElementById('in-amount');
+  const buyEl=document.getElementById('in-buy');
+
+  // Parse numbers tolerantly: accept both comma and period as decimal separator
+  const parseNum=(s)=>{
+    if(!s)return NaN;
+    return parseFloat(String(s).replace(',','.').trim());
+  };
+
+  const ticker=tickerEl.value.trim().toUpperCase();
+  const name=nameEl.value.trim();
+  const sector=document.getElementById('in-sector').value.trim();
+  const amount=parseNum(amountEl.value);
+  const buyPrice=parseNum(buyEl.value);
+
+  // Helper: highlight field, scroll into view, show toast
+  const fail=(el,msg)=>{
+    el.classList.add('err');
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(()=>{el.focus();},300);
+    setTimeout(()=>el.classList.remove('err'),700);
+    toast(msg,'bad');
+  };
+
+  if(!ticker){fail(tickerEl,'Ticker mangler');return;}
+  if(!name){fail(nameEl,'Selskapsnavn mangler');return;}
+  if(!amount||amount<=0||isNaN(amount)){fail(amountEl,'Beløp mangler');return;}
+  if(!buyPrice||buyPrice<=0||isNaN(buyPrice)){fail(buyEl,'Kurs mangler');return;}
+
+  // Calculate shares from amount and price
+  const shares=amount/buyPrice;
+
+  if(INV_EDIT_ID){
+    const idx=INV.findIndex(i=>i.id===INV_EDIT_ID);
+    if(idx>=0){
+      INV[idx]={...INV[idx],ticker,name:name.slice(0,60),sector:sector.slice(0,40),shares,buyPrice};
+    }
+    toast('Investering oppdatert ✓','ok');
+  }else{
+    INV.unshift({id:String(Date.now()),ticker,name:name.slice(0,60),sector:sector.slice(0,40),shares,buyPrice,added:today()});
+    toast('Investering lagt til ✓','ok');
+  }
+  saveInvestments(INV);
+  INV_EDIT_ID=null;
+  closeModal();
+  renderInvestments();
+  // Try to fetch live quote in background (non-blocking, errors are silent)
+  fetchQuote(ticker).then(q=>{
+    if(q.ok){
+      const inv=INV.find(x=>x.ticker===ticker);
+      if(inv){inv.lastPrice=q.price;saveInvestments(INV);renderInvestments();}
+    }
+  }).catch(()=>{/* silent */});
+}
+
+// ── Investments: detail view ──
+function openInvestmentDetail(id){
+  const i=INV.find(x=>x.id===id);
+  if(!i)return;
+  const q=QUOTE_CACHE[i.ticker];
+  const live=q?.ok;
+  const px=live?q.price:(i.lastPrice||i.buyPrice);
+  const val=px*i.shares;
+  const cost=i.buyPrice*i.shares;
+  const pnl=val-cost;
+  const pnlPct=cost>0?(pnl/cost)*100:0;
+  const dayChg=live?q.change*i.shares:0;
+  const dayChgPct=live?q.changePct:0;
+  const sign=pnl>=0?'+':'';
+  const daySign=dayChg>=0?'+':'';
+  const dirClass=pnl>=0?'up':'dn';
+  const dayClass=dayChg>=0?'up':'dn';
+
+  // Find description from popular list
+  const popular=POPULAR_TICKERS.find(p=>p.t===i.ticker);
+  const description=popular?.d || (i.sector?`${i.name} – sektor: ${i.sector}.`:`${i.name}.`);
+
+  const bg=document.getElementById('modal-bg');
+  document.getElementById('modal-title').textContent=`${i.ticker.split('.')[0]} · ${i.name}`;
+  const body=document.getElementById('modal-body');
+  body.classList.add('modal-bd-scroll');
+  body.innerHTML=`
+    <div style="padding:0 22px 6px;font-size:12px;color:var(--tm)">
+      ${i.shares} ${i.shares===1?'aksje':'aksjer'} ${live?'· live':'· manuell'} ${q?.exchange?'· '+esc(q.exchange):''}
+    </div>
+    <div class="in-detail-grid">
+      <div class="in-stat">
+        <div class="in-stat-l">Verdi nå</div>
+        <div class="in-stat-v">${fmt(val)}</div>
+      </div>
+      <div class="in-stat">
+        <div class="in-stat-l">Kostpris</div>
+        <div class="in-stat-v">${fmt(cost)}</div>
+      </div>
+      <div class="in-stat">
+        <div class="in-stat-l">Total gevinst</div>
+        <div class="in-stat-v ${dirClass}">${sign}${fmt(Math.abs(pnl))}</div>
+      </div>
+      <div class="in-stat">
+        <div class="in-stat-l">Avkastning</div>
+        <div class="in-stat-v ${dirClass}">${sign}${pnlPct.toFixed(2)}%</div>
+      </div>
+      ${live?`
+      <div class="in-stat">
+        <div class="in-stat-l">Kurs</div>
+        <div class="in-stat-v">${px.toFixed(2)} ${q.currency||''}</div>
+      </div>
+      <div class="in-stat">
+        <div class="in-stat-l">I dag</div>
+        <div class="in-stat-v ${dayClass}">${daySign}${dayChgPct.toFixed(2)}%</div>
+      </div>`:`
+      <div class="in-stat">
+        <div class="in-stat-l">Snittkurs</div>
+        <div class="in-stat-v">${i.buyPrice.toFixed(2)}</div>
+      </div>
+      <div class="in-stat">
+        <div class="in-stat-l">Sektor</div>
+        <div class="in-stat-v" style="font-size:13px">${esc(i.sector||'–')}</div>
+      </div>`}
+    </div>
+    <div class="in-detail-desc">
+      <b>Om selskapet</b><br>
+      ${esc(description)}
+      ${!live?'<br><br><span style="color:var(--td);font-size:11px">⚠ Kunne ikke hente live kurs. Visning bruker sist kjente / kjøpspris.</span>':''}
+    </div>`;
+
+  const ft=document.getElementById('modal-footer');
+  ft.innerHTML='';
+  const buttons=[
+    {label:'Rediger',action:()=>{closeModal();setTimeout(()=>openInvestmentForm(id),100);}},
+    {label:'Oppdater',action:async()=>{
+      const btn=document.querySelector('.modal-ft .mb:nth-child(2)');
+      if(btn){btn.textContent='Henter…';btn.disabled=true;}
+      delete QUOTE_CACHE[i.ticker];
+      await fetchQuote(i.ticker);
+      const fresh=QUOTE_CACHE[i.ticker];
+      if(fresh?.ok){
+        i.lastPrice=fresh.price;saveInvestments(INV);
+        closeModal();renderInvestments();
+        toast('Kurs oppdatert ✓','ok');
+      }else{
+        if(btn){btn.textContent='Oppdater';btn.disabled=false;}
+        toast('Klarte ikke hente kurs','bad');
+      }
+    }},
+    {label:'Lukk',style:'primary',action:()=>{}}
+  ];
+  buttons.forEach(b=>{
+    const el=document.createElement('button');
+    el.className='mb'+(b.style?' '+b.style:'');
+    el.textContent=b.label;
+    el.onclick=()=>{
+      if(b.label==='Oppdater'){
+        b.action();
+      }else{
+        closeModal();
+        if(b.action)b.action();
+      }
+    };
+    ft.appendChild(el);
+  });
+  bg.classList.add('on');
+}
+
+function deleteInvestment(id){
+  const i=INV.find(x=>x.id===id);
+  if(!i)return;
+  closeModal();
+  setTimeout(()=>{
+    modal({
+      title:`Slette ${i.ticker}?`,
+      body:'Investeringen blir fjernet fra porteføljen. Dette kan ikke angres.',
+      buttons:[
+        {label:'Avbryt',action:()=>{}},
+        {label:'Slett',style:'danger',action:()=>{
+          INV=INV.filter(x=>x.id!==id);
+          saveInvestments(INV);
+          renderInvestments();
+          toast('Investering slettet','ok');
+        }}
+      ]
+    });
+  },100);
+}
+
+// ── Smart search: matches name OR various date formats ──
+function matchesSearch(e,q){
+  q=q.trim().toLowerCase();
+  if(!q)return true;
+
+  // Always check the name
+  if(e.name.toLowerCase().includes(q))return true;
+
+  // Build searchable date strings for this expense
+  const d=new Date(e.date+'T12:00:00');
+  if(isNaN(d.getTime()))return false;
+
+  const yyyy=e.date.slice(0,4);
+  const mm=e.date.slice(5,7);
+  const dd=e.date.slice(8,10);
+  const day=String(d.getDate());
+  const month=d.toLocaleDateString('nb-NO',{month:'long'}).toLowerCase();
+  const monthShort=d.toLocaleDateString('nb-NO',{month:'short'}).toLowerCase().replace('.','');
+  const longFmt=d.toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'}).toLowerCase();
+  const shortFmt=d.toLocaleDateString('nb-NO',{day:'numeric',month:'short'}).toLowerCase();
+
+  // Candidate strings to match against
+  const haystacks=[
+    e.date,                    // 2026-05-08
+    `${dd}.${mm}.${yyyy}`,     // 08.05.2026
+    `${dd}.${mm}`,             // 08.05
+    `${day}.${Number(mm)}`,    // 8.5
+    `${day} ${month}`,         // 8 mai
+    `${day}. ${month}`,        // 8. mai
+    `${day} ${monthShort}`,    // 8 mai
+    longFmt,                   // 8. mai 2026
+    shortFmt,                  // 8. mai
+    month,                     // mai
+    monthShort                 // mai
+  ];
+  return haystacks.some(h=>h.includes(q));
+}
+
+// ── Render history ──
+let HF='all';
+function renderHistory(){
+  const used=[...new Set(EX.map(e=>e.cat))];
+
+  // Auto-reset filter if its category no longer exists
+  if(HF!=='all' && !used.includes(HF)) HF='all';
+
+  document.getElementById('f-row').innerHTML=['all',...used].map(k=>{
+    const lbl=k==='all'?'Alle':(CATS[k]?.i+' '+CATS[k]?.l.split(' ')[0]);
+    return`<button class="f-btn${HF===k?' on':''}" onclick="setHF('${k}')">${lbl}</button>`;
+  }).join('');
+
+  let list=HF==='all'?EX:EX.filter(e=>e.cat===HF);
+  if(SEARCH) list=list.filter(e=>matchesSearch(e,SEARCH));
+
+  const el=document.getElementById('exp-list');
+  if(!list.length){
+    if(SEARCH){el.innerHTML=`<div class="empty">Ingen treff for «${esc(SEARCH)}»</div>`;}
+    else{el.innerHTML='<div class="empty">Ingen utgifter ennå.<br>Trykk <b>Legg til</b> for å starte.</div>';}
+    return;
+  }
+
+  el.innerHTML=list.map(e=>{
+    const c=CATS[e.cat]||CATS.other;
+    const d=new Date(e.date+'T12:00:00');
+    const dl=d.toLocaleDateString('nb-NO',{day:'numeric',month:'short'});
+    return`<div class="ei" data-id="${e.id}">
+      <div class="ei-hint"><span>Slett</span></div>
+      <div class="ei-inner" onclick="startEdit(${e.id})">
+        <div class="ei-ico">${c.i}</div>
+        <div class="ei-info">
+          <div class="ei-name">${esc(e.name)}</div>
+          <div class="ei-meta">${c.l} · ${dl}</div>
+        </div>
+        <div class="ei-r">
+          <span class="ei-amt">${fmt(e.amount)}</span>
+          <button class="del" onclick="event.stopPropagation();delExp(${e.id})" aria-label="Slett">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  attachSwipe(el);
+}
+
+function setHF(f){HF=f;renderHistory();}
+
+// ── Swipe to delete ──
+function attachSwipe(container){
+  let sx=0,sy=0,tgt=null,dx=0;
+  const THR=80;
+  container.addEventListener('pointerdown',e=>{
+    const ei=e.target.closest('.ei');
+    if(!ei)return;
+    sx=e.clientX;sy=e.clientY;tgt=ei;dx=0;
+    ei.querySelector('.ei-inner').style.transition='none';
+  },{passive:true});
+  container.addEventListener('pointermove',e=>{
+    if(!tgt)return;
+    const dy=Math.abs(e.clientY-sy);
+    dx=e.clientX-sx;
+    if(dy>18&&Math.abs(dx)<18){tgt=null;return;}
+    if(dx>0)return;
+    const inner=tgt.querySelector('.ei-inner');
+    const hint=tgt.querySelector('.ei-hint');
+    inner.style.transform=`translateX(${dx}px)`;
+    hint.style.opacity=Math.min(Math.abs(dx)/THR,1);
+  },{passive:true});
+  const end=async()=>{
+    if(!tgt)return;
+    const ei=tgt;tgt=null;
+    const inner=ei.querySelector('.ei-inner');
+    const hint=ei.querySelector('.ei-hint');
+    if(Math.abs(dx)>=THR){
+      const id=Number(ei.dataset.id);
+      inner.style.transition='transform .22s';inner.style.transform='translateX(-105%)';
+      hint.style.opacity='1';
+      await new Promise(r=>setTimeout(r,200));
+      ei.style.transition='height .2s,opacity .2s,margin .2s';
+      ei.style.height=ei.offsetHeight+'px';
+      requestAnimationFrame(()=>{ei.style.height='0';ei.style.opacity='0';ei.style.marginBottom='0';ei.style.overflow='hidden';});
+      await new Promise(r=>setTimeout(r,220));
+      EX=EX.filter(e=>e.id!==id);save(EX);
+      renderAll();
+    }else{
+      inner.style.transition='transform .18s';inner.style.transform='';
+      hint.style.transition='opacity .18s';hint.style.opacity='0';
+      setTimeout(()=>{inner.style.transition='';hint.style.transition='';},200);
+    }
+    dx=0;
+  };
+  container.addEventListener('pointerup',end,{passive:true});
+  container.addEventListener('pointercancel',end,{passive:true});
+}
+
+// ── Delete ──
+function delExp(id){
+  const ei=document.querySelector(`.ei[data-id="${id}"]`);
+  if(!ei){EX=EX.filter(e=>e.id!==id);save(EX);renderAll();return;}
+  ei.style.transition='height .2s,opacity .2s,margin .2s';
+  ei.style.height=ei.offsetHeight+'px';
+  requestAnimationFrame(()=>{ei.style.height='0';ei.style.opacity='0';ei.style.marginBottom='0';ei.style.overflow='hidden';});
+  setTimeout(()=>{EX=EX.filter(e=>e.id!==id);save(EX);renderAll();},220);
+}
+
+// ── Add / Edit expense ──
+function startEdit(id){
+  const e=EX.find(x=>x.id===id);
+  if(!e)return;
+  EDIT_ID=id;
+  document.getElementById('i-name').value=e.name;
+  document.getElementById('i-amt').value=e.amount;
+  document.getElementById('i-date').value=e.date;
+  document.querySelectorAll('.cb').forEach(b=>{b.classList.toggle('on',b.dataset.cat===e.cat);});
+  document.getElementById('edit-name').textContent=e.name;
+  document.getElementById('edit-banner').classList.add('on');
+  document.getElementById('add-btn').textContent='Lagre endringer';
+  go('add');
+}
+
+function cancelEdit(){
+  EDIT_ID=null;
+  document.getElementById('edit-banner').classList.remove('on');
+  document.getElementById('add-btn').textContent='Legg til utgift';
+  document.getElementById('i-name').value='';
+  document.getElementById('i-amt').value='';
+  document.getElementById('i-date').value=today();
+  document.querySelectorAll('.cb').forEach(b=>{b.classList.toggle('on',b.dataset.cat==='food');});
+}
+
+function doAdd(){
+  const name=document.getElementById('i-name').value.trim();
+  const amt=parseFloat(document.getElementById('i-amt').value);
+  const date=document.getElementById('i-date').value;
+  const cat=document.querySelector('.cb.on')?.dataset?.cat||'food';
+
+  // Validation
+  if(!name){shake('i-name');return;}
+  if(!amt||amt<=0){shake('i-amt');return;}
+  if(!date){shake('i-date');toast('Dato mangler','bad');return;}
+
+  // Date sanity check: not in the future, not before 1970
+  const dObj=new Date(date+'T00:00:00');
+  if(isNaN(dObj.getTime())){shake('i-date');toast('Ugyldig dato','bad');return;}
+  // Compare date-only (ignore time of day)
+  const todayObj=new Date();todayObj.setHours(0,0,0,0);
+  if(dObj>todayObj){shake('i-date');toast('Framtidige datoer er ikke tillatt','bad');return;}
+  if(dObj.getFullYear()<2000){shake('i-date');toast('Dato er for langt tilbake','bad');return;}
+
+  const btn=document.getElementById('add-btn');
+  btn.disabled=true;btn.textContent=EDIT_ID?'Lagrer…':'Lagrer…';
+
+  if(EDIT_ID){
+    // Edit existing
+    const idx=EX.findIndex(e=>e.id===EDIT_ID);
+    if(idx>=0){
+      EX[idx]={...EX[idx],name:name.slice(0,80),amount:Math.round(amt*100)/100,cat,date};
+    }
+    save(EX);
+    toast('Utgift oppdatert ✓','ok');
+    EDIT_ID=null;
+    document.getElementById('edit-banner').classList.remove('on');
+  }else{
+    EX.unshift({id:Date.now(),name:name.slice(0,80),amount:Math.round(amt*100)/100,cat,date});
+    save(EX);
+    toast('Utgift lagt til ✓','ok');
+  }
+
+  document.getElementById('i-name').value='';
+  document.getElementById('i-amt').value='';
+  document.getElementById('i-date').value=today();
+  document.querySelectorAll('.cb').forEach(b=>{b.classList.toggle('on',b.dataset.cat==='food');});
+  btn.disabled=false;btn.textContent='Legg til utgift';
+  go('ov');
+}
+
+function shake(id){
+  const el=document.getElementById(id);
+  el.classList.add('err');el.focus();
+  setTimeout(()=>el.classList.remove('err'),500);
+}
+
+// ── Export / Import ──
+function doExport(){
+  const d={version:1,exportedAt:new Date().toISOString(),expenses:EX};
+  const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;
+  a.download=`utgifter-backup-${today()}.json`;a.click();
+  URL.revokeObjectURL(url);
+  toast('Eksportert ✓','ok');
+}
+function doImport(input){
+  const file=input.files?.[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(!Array.isArray(d.expenses))throw new Error();
+      const incoming=d.expenses.filter(x=>x&&x.id&&x.name&&x.amount&&x.cat&&x.date);
+      if(!incoming.length){toast('Ingen gyldige utgifter i filen','bad');input.value='';return;}
+
+      modal({
+        title:`Importer ${incoming.length} utgifter`,
+        body:`Du har ${EX.length} utgifter fra før. Vil du erstatte alt, eller slå sammen med eksisterende?`,
+        buttons:[
+          {label:'Avbryt',action:()=>{input.value='';}},
+          {label:'Slå sammen',action:()=>{
+            // Merge by id; incoming wins on conflict
+            const ids=new Set(incoming.map(x=>x.id));
+            EX=[...incoming,...EX.filter(x=>!ids.has(x.id))];
+            save(EX);renderAll();
+            toast(`Slått sammen: ${EX.length} utgifter`,'ok');
+            input.value='';
+          }},
+          {label:'Erstatt alt',style:'danger',action:()=>{
+            EX=incoming;save(EX);renderAll();
+            toast(`Importert ${EX.length} utgifter ✓`,'ok');
+            input.value='';
+          }}
+        ]
+      });
+    }catch{toast('Ugyldig fil','bad');input.value='';}
+  };
+  reader.readAsText(file);
+}
+
+// ── Currency setter ──
+function setCurrency(c){
+  if(!CURRENCIES[c])return;
+  CUR=c;saveCur(c);
+  renderAll();
+  toast('Valuta endret','ok');
+}
+
+// ── Toast ──
+let _tt=null;
+function toast(msg,type=''){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className='toast on '+(type||'');
+  clearTimeout(_tt);_tt=setTimeout(()=>el.className='toast',2600);
+}
+
+// ── Render all ──
+function renderAll(){
+  renderHero();
+  if(TAB==='ov')renderOverview();
+  if(TAB==='hi')renderHistory();
+  if(TAB==='sa'){
+    if(SA_VIEW==='invest')renderInvestments();
+    else renderSavings();
+  }
+}
+
+// Set currency selector to saved value
+document.getElementById('cur-select').value=CUR;
+
+renderAll();
+</script>
+</body>
+</html>
